@@ -1,11 +1,11 @@
 ---
 name: chalkteach
-description: Create classroom-style chalkboard explainer lessons from a topic, then hand them to the bundled browser renderer. Use for educational scripts, narrated visual lessons, chalkboard storyboards, and renderer-ready lesson JSON.
+description: Create friendly, classroom-style explainer lessons from a topic, then hand chalkboard storyboards to the bundled browser renderer. Use for educational scripts, narrated visual lessons, chalkboard storyboards, and renderer-ready lesson JSON.
 ---
 
 # ChalkTeach
 
-Teach one idea clearly, as a patient teacher would at a blackboard. The learner's understanding is the goal; visual polish is secondary.
+Teach one idea clearly, like a friendly, patient teacher explaining it to someone curious. The learner's understanding is the goal; visual polish is secondary.
 
 ## Defaults
 
@@ -13,7 +13,8 @@ Unless the user says otherwise:
 - Audience: curious beginner; define prerequisites rather than assume them.
 - Duration: 2–3 minutes.
 - Language: the user's language.
-- Voice: warm, clear, conversational, not essay-like.
+- Narration voice: friendly, warm, clear, natural, and conversational, with a little enthusiasm. Sound like a helpful person explaining something to a friend—not a robotic announcer, a formal newsreader, or an overexcited presenter.
+- Delivery: use natural contractions where appropriate, varied sentence lengths, gentle emphasis on key ideas, and purposeful pauses after questions or important points. Keep the pace easy to follow.
 - Canvas: 16:9 landscape.
 - Board: dark charcoal, subtle chalk texture.
 - Chalk palette: white for ordinary writing, yellow for key terms/results, blue for structure/flow, pink for contrast/warnings.
@@ -26,7 +27,7 @@ State assumptions briefly. Ask only for information essential to correctness or 
 1. **Scope the lesson.** Identify one learning outcome, audience, prerequisites, useful example, and likely misconceptions. Avoid trying to teach an entire subject in one short video.
 2. **Verify the content.** Check calculations, definitions, units, code, dates, and factual claims. Research current or specialist claims when tools are available. Distinguish facts from analogies and simplified models. Never fabricate citations, statistics, quotes, or references.
 3. **Build a teaching arc.** Use a relatable hook, intuition, stepwise explanation, worked example, comprehension check, and concise recap. Adapt or omit stages when the topic or duration calls for it.
-4. **Write the narration.** Write for speaking. Use short sentences, explain jargon before using it, include pauses for diagrams, and avoid reading every board label aloud. Keep the spoken explanation synchronized with the visible marks.
+4. **Write the narration.** Write for speaking. Use short sentences, explain jargon before using it, include pauses for diagrams, and avoid reading every board label aloud. Keep the spoken explanation synchronized with the visible marks. Apply the friendly narration voice by default; adapt it when the user requests a different tone.
 5. **Storyboard the board.** One central visual per scene. Reveal marks in the order they are taught. Use large lettering, generous spacing, short labels, and simple diagrams. Preserve spatial continuity where helpful.
 6. **Time it honestly.** Estimate timings from the spoken word count and visual complexity. Label timings as estimates until audio exists. Leave breathing room after a question or important result.
 7. **Quality-check.** Confirm the example proves the point, narration and visuals agree, scenes are readable, no step is missing, and the recap satisfies the objective. Qualify simplifications that could otherwise mislead.
@@ -83,7 +84,7 @@ The renderer currently supports:
 - Loading a lesson JSON file from the browser.
 - Real-time WebM capture using the browser's MediaRecorder API, where supported.
 
-It does **not** generate narration audio, synchronize to a voice track, or export MP4. WebM recording captures the visual canvas only and runs in real time; the browser tab must remain open. Do not claim an MP4 or narrated video exists unless a separate, verified pipeline actually produces it.
+It does **not** generate narration audio, synchronize to a voice track, or export MP4. WebM recording captures the visual canvas only and runs in real time; the browser tab must remain open. The friendly voice setting currently guides the written narration and voice direction; it does not itself synthesize or add spoken audio. Do not claim an MP4 or narrated video exists unless a separate, verified pipeline actually produces it.
 
 ### Renderer JSON schema
 
