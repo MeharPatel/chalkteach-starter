@@ -1,67 +1,92 @@
 # ChalkTeach
 
-A small, reusable AI skill for turning a topic into a clear, visual lesson with a **chalkboard teaching style**.
+A reusable AI skill for creating beginner-friendly educational explainers in a hand-drawn classroom / chalkboard style — with a browser-based visual renderer.
 
-ChalkTeach starts as a planning-and-authoring skill. It helps an AI produce a teachable explanation, narration, storyboard, and precise visual directions before we add a video renderer.
+## What it does
 
-## What it creates
+- Turns a topic into a focused learning objective and teaching arc.
+- Writes complete, speakable narration and a timed storyboard.
+- Designs progressive chalkboard visuals with a consistent visual language.
+- Produces structured lesson JSON for the included renderer.
+- Plays the lesson in a browser with scene navigation and timeline scrubbing.
+- Records the canvas animation to WebM in browsers that support MediaRecorder.
 
-1. A learner-friendly explanation with a clear learning objective.
-2. A spoken narration script.
-3. A scene-by-scene storyboard with timing.
-4. Chalk drawing instructions, labels, equations, and transitions.
-5. A production checklist for turning the storyboard into a video.
+## Quick start
 
-## Visual identity
+1. Open `renderer/index.html` in a modern desktop browser.
+2. Press **Play** to see the built-in “How hash tables work” demo.
+3. Use the timeline or storyboard list to jump around.
+4. Choose **Open lesson JSON** to load another lesson.
+5. Press **Record WebM** to capture the visual animation in real time. Keep the tab open until it finishes.
 
-- Dark charcoal / blackboard background.
-- White chalk for the main writing.
-- Yellow for key terms and important results.
-- Blue and pink as restrained diagram accents.
-- Hand-drawn arrows, circles, underlines, boxes, and simple diagrams.
-- A calm classroom pace: introduce, draw, explain, recap.
+If opening the file directly causes browser restrictions, run a local static server from the repository root, for example:
 
-## Install / use
+```bash
+python -m http.server 8000
+```
 
-This starter follows the Agent Skills folder convention.
+Then open `http://localhost:8000/renderer/`.
 
-Copy `.claude/skills/chalkteach/` into a project that supports Agent Skills, or adapt the same `SKILL.md` for your AI coding assistant.
+## Use the AI skill
 
-Then ask your assistant:
+The Agent Skill lives at `.claude/skills/chalkteach/SKILL.md`. Copy that folder into a project that supports Agent Skills, or adapt the instructions for your AI assistant.
 
-> Use ChalkTeach to make a 3-minute beginner-friendly lesson explaining how a hash table works.
+Example prompt:
+
+> Use ChalkTeach to create a 3-minute beginner-friendly lesson explaining how a hash table works. Give me the full narration, storyboard, and renderer JSON.
+
+## Renderer features
+
+- Responsive 16:9 canvas at 1920×1080 internal resolution.
+- Chalk-style progressive reveal for text, lines, arrows, rectangles, and circles.
+- Play, pause, restart, timeline seek, and scene selection.
+- Load a lesson JSON file from disk.
+- Real-time WebM recording from the browser canvas.
+
+## Current limitations
+
+This is a working visual prototype, not a complete automated video-production pipeline.
+
+- No text-to-speech or generated narration audio.
+- No audio waveform / narration synchronization.
+- WebM recording is silent canvas capture and runs in real time.
+- No MP4 export or automated FFmpeg pipeline.
+- No automatic diagram layout; lesson elements use explicit canvas coordinates.
+- Browser recording support varies by browser.
+
+Do not describe a silent WebM as a narrated explainer. Add and validate an audio/video pipeline as a separate milestone.
+
+## Renderer JSON
+
+See `renderer/lesson.json` for a working example and the Agent Skill for the full schema. Canvas coordinates use 1920×1080. Scene times and element reveal offsets are in seconds.
 
 ## Repository layout
 
 ```text
-.claude/
-  skills/
-    chalkteach/
-      SKILL.md
-examples/
-  hash-tables-lesson.md
-templates/
-  lesson-storyboard.md
+.claude/skills/chalkteach/SKILL.md  Agent Skill instructions
+examples/                          Written lesson example
+templates/                         Storyboard template
+renderer/index.html                Browser UI
+renderer/style.css                 Responsive styling
+renderer/app.js                    Canvas renderer and WebM capture
+renderer/lesson.json               Editable hash-table demo
 ```
-
-## Current scope
-
-**v0.1:** lesson design, narration, storyboard, and chalkboard visual direction.
-
-**Not included yet:** automatic voice generation, browser animation, audio/video rendering, or MP4 export. Those are future modules.
 
 ## Design principles
 
 - Teach the concept, not just decorate the screen.
 - One main idea per scene.
-- Draw only what helps the learner understand.
-- Keep on-screen text short; put detail in narration.
-- Verify factual claims and calculations.
-- Never pretend a video was rendered when only a storyboard was produced.
+- Draw in the same order the learner is taught.
+- Keep board text short; put detail in narration.
+- Verify factual claims, calculations, and examples.
+- Never claim a render, audio track, or export that has not actually been produced and checked.
 
-## Next milestones
+## Roadmap
 
-- [ ] Test the skill on several topics and refine its output.
-- [ ] Add a simple HTML/CSS/Canvas chalkboard renderer.
-- [ ] Add narration/audio timing.
-- [ ] Add a reproducible MP4 export pipeline.
+- [x] Lesson design, narration, and storyboard skill.
+- [x] Browser chalkboard renderer and demo lesson.
+- [x] Play, pause, timeline seek, scene navigation, JSON loading.
+- [x] Browser WebM canvas capture.
+- [ ] Narration generation and audio timing.
+- [ ] Audio + visual muxing and verified MP4 export.
+- [ ] Automated renderer tests and richer chalk drawing / erase effects.
