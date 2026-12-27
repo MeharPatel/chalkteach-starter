@@ -84,7 +84,7 @@ The renderer currently supports:
 - Loading a lesson JSON file from the browser.
 - Real-time WebM capture using the browser's MediaRecorder API, where supported.
 
-It does **not** generate narration audio, synchronize to a voice track, or export MP4. WebM recording captures the visual canvas only and runs in real time; the browser tab must remain open. The friendly voice setting currently guides the written narration and voice direction; it does not itself synthesize or add spoken audio. Do not claim an MP4 or narrated video exists unless a separate, verified pipeline actually produces it.
+The renderer can now speak scene narration through the browser's built-in SpeechSynthesis voices when the Speak toggle is enabled. This requires a browser with speech synthesis support and an available voice; voice selection depends on the operating system/browser. Speech is played live during playback and is not yet mixed into the WebM recording. It does **not** generate a downloadable narration audio track, synchronize an imported voice track, or export MP4. WebM recording still captures the visual canvas only and runs in real time; the browser tab must remain open. Do not claim an MP4 or narrated video exists unless a separate, verified pipeline actually produces it.
 
 ### Renderer JSON schema
 
@@ -100,6 +100,7 @@ Return strict JSON (no Markdown fences) with this shape:
       "title": "Scene title",
       "start": 0,
       "end": 20,
+      "narration": "Speakable narration for this scene.",
       "elements": [
         {
           "type": "text",
@@ -139,7 +140,7 @@ Rules:
 3. Create the JSON with the exact schema and complete timeline.
 4. Load it into `renderer/index.html` and inspect every scene and transition.
 5. Scrub to confirm reveals and scene timing; check mobile responsiveness if relevant.
-6. If recording is requested, use the WebM control and verify the downloaded file. Explain that it is silent canvas capture unless narration is separately added.
+6. If spoken playback is requested, add a concise `narration` string to each scene and enable the renderer's Speak toggle. Explain that this is browser speech played live, not an embedded audio track. If recording is requested, use the WebM control and verify the downloaded file; it remains silent canvas capture.
 
 ## Accessibility and clarity
 
