@@ -56,12 +56,7 @@ try{
   recorder.start();$('record').textContent='■ Stop & save';$('record').classList.add('active');
   $('status').textContent=speechOn?'Recording board + tab audio. Keep this tab open and do not stop sharing.':'Recording board animation without narration.';
   playing=true;last=0;lastSpokenScene=-1;
-  function recordFrame(now){
-    if(!playing||recorder.state!=='recording')return;
-    if(!last)last=now;elapsed=Math.min(lesson.duration,elapsed+(now-last)/1000);last=now;ui();
-    if(elapsed>=lesson.duration){playing=false;recorder.stop();return;}
-    raf=requestAnimationFrame(recordFrame);
-  }
+  function recordFrame(now){if(!playing||recorder.state!=='recording')return;tick(now,true);}
   raf=requestAnimationFrame(recordFrame);
 }catch(e){
   tabCapture?.getTracks().forEach(t=>t.stop());stream?.getTracks().forEach(t=>t.stop());
