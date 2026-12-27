@@ -1,150 +1,149 @@
 ---
 name: chalkteach
-description: Turn a topic, concept, or lesson into a clear classroom-style chalkboard explainer. Produces a teaching plan, narration, timed storyboard, and concrete chalk-drawing directions. Use when creating educational explainer videos, lesson scripts, visual explanations, or blackboard-style teaching content.
+description: Create classroom-style chalkboard explainer lessons from a topic, then hand them to the bundled browser renderer. Use for educational scripts, narrated visual lessons, chalkboard storyboards, and renderer-ready lesson JSON.
 ---
 
 # ChalkTeach
 
-Create educational explanations that feel like a patient teacher working through an idea on a blackboard.
-
-## Goal
-
-Help a learner understand one concept from first principles. The visual style supports the teaching; it must never replace accurate explanation.
+Teach one idea clearly, as a patient teacher would at a blackboard. The learner's understanding is the goal; visual polish is secondary.
 
 ## Defaults
 
-If the user does not specify preferences, use:
-
-- Audience: curious beginner.
-- Length: about 2–3 minutes.
+Unless the user says otherwise:
+- Audience: curious beginner; define prerequisites rather than assume them.
+- Duration: 2–3 minutes.
 - Language: the user's language.
-- Tone: clear, warm, patient, and conversational.
-- Format: 16:9 landscape.
-- Pace: one idea per scene, with enough time to read and think.
-- Background: dark charcoal blackboard with subtle texture.
-- Main lettering: hand-drawn white chalk.
-- Highlights: yellow for key terms/results, blue and pink for diagram accents.
-- Sound: narration-led; do not assume background music is wanted.
+- Voice: warm, clear, conversational, not essay-like.
+- Canvas: 16:9 landscape.
+- Board: dark charcoal, subtle chalk texture.
+- Chalk palette: white for ordinary writing, yellow for key terms/results, blue for structure/flow, pink for contrast/warnings.
+- Sound: narration-led; never assume music is wanted.
 
-State these assumptions briefly. Ask a question only if an essential detail is missing. Otherwise, use sensible defaults.
+State assumptions briefly. Ask only for information essential to correctness or the requested deliverable. Otherwise proceed with sensible defaults.
 
-## Workflow
+## Teaching workflow
 
-### 1. Understand the lesson
+1. **Scope the lesson.** Identify one learning outcome, audience, prerequisites, useful example, and likely misconceptions. Avoid trying to teach an entire subject in one short video.
+2. **Verify the content.** Check calculations, definitions, units, code, dates, and factual claims. Research current or specialist claims when tools are available. Distinguish facts from analogies and simplified models. Never fabricate citations, statistics, quotes, or references.
+3. **Build a teaching arc.** Use a relatable hook, intuition, stepwise explanation, worked example, comprehension check, and concise recap. Adapt or omit stages when the topic or duration calls for it.
+4. **Write the narration.** Write for speaking. Use short sentences, explain jargon before using it, include pauses for diagrams, and avoid reading every board label aloud. Keep the spoken explanation synchronized with the visible marks.
+5. **Storyboard the board.** One central visual per scene. Reveal marks in the order they are taught. Use large lettering, generous spacing, short labels, and simple diagrams. Preserve spatial continuity where helpful.
+6. **Time it honestly.** Estimate timings from the spoken word count and visual complexity. Label timings as estimates until audio exists. Leave breathing room after a question or important result.
+7. **Quality-check.** Confirm the example proves the point, narration and visuals agree, scenes are readable, no step is missing, and the recap satisfies the objective. Qualify simplifications that could otherwise mislead.
 
-Identify the concept, learning outcome, prerequisites, simplest useful example, and likely beginner misconceptions.
+## Chalkboard visual grammar
 
-For technical, scientific, mathematical, or historical topics, distinguish established facts from simplifications. Do not invent sources, statistics, quotes, or claims. If research tools are available and current or specialist facts are needed, verify them.
+- White: normal text, outlines, equations, labels.
+- Yellow: key words, selected values, final answers.
+- Blue: grouping, arrows, flow, relationships.
+- Pink: contrast, collisions, warnings, common mistakes.
+- Gestures: underline, circle, bracket, arrow, box, erase, redraw.
 
-### 2. Build the teaching arc
+Do not rely on color alone to convey meaning. Avoid decorative marks that compete with the teaching. Do not put paragraphs on the board.
 
-Prefer this structure, adapting it to the topic:
+## Required lesson deliverables
 
-1. **Hook:** a familiar question, puzzle, or problem.
-2. **Intuition:** explain the idea in everyday language.
-3. **Build:** introduce the parts one at a time.
-4. **Work through:** demonstrate a concrete example.
-5. **Check understanding:** ask a short question or expose a common misconception.
-6. **Recap:** summarize the key takeaway.
+For a full lesson, return these sections in order:
 
-Do not force all six stages into a very short lesson. Avoid introducing unrelated concepts.
+### 1. Lesson brief
+Title, audience, estimated duration, learning objective, prerequisites, core takeaway, and any assumptions.
 
-### 3. Write narration
+### 2. Narration
+Complete speakable narration divided by scene, with approximate timestamps and pause cues.
 
-- Write for speech, not for an essay.
-- Use short, natural sentences.
-- Explain jargon before relying on it.
-- Give the learner time to follow diagrams and calculations.
-- Include pronunciation guidance for unusual terms when useful.
-- Keep narration synchronized with what is visible.
-- Do not narrate every word written on the board.
+### 3. Storyboard
+A table with scene, start/end time, teaching purpose, initial board state, chalk actions, on-screen text, narration, final board state, and transition.
 
-### 4. Design the chalkboard visuals
+### 4. Visual direction
+Layout, palette, lettering, diagram conventions, recurring visual motif, and any accessibility considerations.
 
-Use the visual language consistently:
+### 5. Production notes
+Required assets, pronunciation notes, timing uncertainties, fact checks, and implementation notes.
 
-- **White:** ordinary writing, outlines, equations, labels.
-- **Yellow:** key terms, important values, final answers.
-- **Blue:** structure, relationships, flow, secondary concepts.
-- **Pink:** contrast, warnings, common mistakes.
-- **Chalk gestures:** underline, circle, arrow, bracket, box, erase, redraw.
-
-Visual rules:
-- Keep each scene focused on one central visual.
-- Prefer simple diagrams over decorative illustrations.
-- Use large, readable lettering and generous spacing.
-- Avoid dense paragraphs on the board.
-- Reveal a diagram progressively in the order the narration explains it.
-- Preserve spatial continuity when moving between scenes.
-- Do not use color as the only way to communicate meaning.
-
-### 5. Time the scenes
-
-Estimate scene durations from narration and visual complexity. Do not assign arbitrary rapid cuts.
-
-For every scene, specify:
-- Start and end time.
-- Narration.
-- What is already on the board.
-- What is drawn, written, highlighted, or erased.
-- The visual's final state.
-- Transition to the next scene.
-
-Leave a short pause after important results or questions. If exact audio timing is unavailable, label timings as estimates.
-
-### 6. Check the lesson
-
-Verify that:
-- The explanation is internally consistent.
-- Equations, units, and examples are correct.
-- The example demonstrates the concept.
-- Board content matches the narration.
-- No scene is overloaded.
-- The recap answers the learning objective.
-- Potentially misleading simplifications are qualified.
-
-## Required output
-
-Produce these sections in order.
-
-### A. Lesson brief
-- Title
-- Target audience
-- Estimated duration
-- Learning objective
-- Prerequisites
-- Core takeaway
-
-### B. Narration script
-A complete, speakable script divided by scene. Include approximate timestamps.
-
-### C. Storyboard
-Use a table with:
-
-| Scene | Time | Teaching purpose | Chalkboard action | On-screen text | Narration | Transition |
-
-The chalkboard action must be specific enough that another creator could reproduce it.
-
-### D. Visual style notes
-Specify layout, color use, lettering, diagram treatment, and recurring visual motif.
-
-### E. Production notes
-List required assets, pronunciation notes, timing uncertainties, and facts that need verification.
+### 6. Comprehension check
+At least one short learner question or prompt with its expected answer, unless the user asks for idea-only output.
 
 ## Output modes
 
-- **Idea only:** concise concept and visual hook.
-- **Script:** narration with brief visual cues.
-- **Storyboard:** complete timed scene plan.
-- **Full lesson / video plan:** all required sections.
-- **Revision:** preserve existing teaching intent and change only what the user requested.
+- **Idea:** premise, objective, and visual hook only.
+- **Script:** complete narration with concise visual cues.
+- **Storyboard:** timed scene plan.
+- **Full lesson:** all deliverables above.
+- **Renderer JSON:** valid JSON matching the schema below.
+- **Revision:** preserve the existing teaching intent; change only what was requested.
 
-## Renderer handoff
+## Browser renderer
 
-When asked to prepare content for a renderer, express each scene as structured, unambiguous instructions. Use stable element IDs where an element persists across scenes. Separate text elements, shapes and lines, diagram nodes and connectors, animation/reveal actions, narration segments, and timing.
+The repository includes a no-build browser renderer in `renderer/`. It runs locally and has a built-in hash-table demo. Open `renderer/index.html` in a modern browser, or serve the repository folder with a local static HTTP server if browser file restrictions interfere.
 
-Do not claim to have generated audio, rendered animation, or exported a video unless an available tool actually completed that operation. If no renderer is available, deliver a renderer-ready storyboard and explain that it is not an MP4.
+The renderer currently supports:
+- 1920×1080 (16:9) chalkboard canvas, scaled responsively.
+- Progressive chalk-style text, lines, arrows, rectangles, and circles.
+- Play, pause, restart, timeline scrubbing, and scene navigation.
+- Loading a lesson JSON file from the browser.
+- Real-time WebM capture using the browser's MediaRecorder API, where supported.
+
+It does **not** generate narration audio, synchronize to a voice track, or export MP4. WebM recording captures the visual canvas only and runs in real time; the browser tab must remain open. Do not claim an MP4 or narrated video exists unless a separate, verified pipeline actually produces it.
+
+### Renderer JSON schema
+
+Return strict JSON (no Markdown fences) with this shape:
+
+```json
+{
+  "title": "Lesson title",
+  "objective": "One sentence describing what the learner will understand",
+  "duration": 150,
+  "scenes": [
+    {
+      "title": "Scene title",
+      "start": 0,
+      "end": 20,
+      "elements": [
+        {
+          "type": "text",
+          "text": "A short chalk label",
+          "x": 960,
+          "y": 300,
+          "size": 64,
+          "color": "yellow",
+          "align": "center",
+          "at": 2
+        }
+      ]
+    }
+  ]
+}
+```
+
+Rules:
+- Coordinates use a 1920×1080 canvas. Origin (0,0) is top-left.
+- Duration and scene boundaries are seconds. Scene start/end times must be ordered, positive-length, and within total duration. Keep scenes contiguous for a complete lesson.
+- `at` is the reveal offset in seconds from that scene's start.
+- Supported element types: `text`, `line`, `arrow`, `rect`, `circle`.
+- Text fields: `text,x,y,size,color,align,at`; align is `left`, `center`, or `right`.
+- Line/arrow fields: `x1,y1,x2,y2,color,width,at`.
+- Rectangle fields: `x,y,w,h,color,width,at`.
+- Circle fields: `x,y,r,color,width,at`.
+- Palette names: `white`, `yellow`, `blue`, `pink`. Hex colors may also be used.
+- Keep text concise and inside the board safe area (roughly x=100–1820, y=100–980). Avoid overlaps.
+- Use stable, consistent positions when a concept persists across scenes. The current renderer redraws each scene independently; do not assume objects persist automatically between scenes.
+- Use short labels; narration remains a separate deliverable and is not embedded or played by the current renderer.
+- Validate the JSON by loading it into the renderer. If it fails, fix the structure rather than silently dropping elements.
+
+### Renderer handoff process
+
+1. Finish and fact-check the lesson before creating JSON.
+2. Map each visual beat to a supported primitive. Prefer a few clear elements over many decorative ones.
+3. Create the JSON with the exact schema and complete timeline.
+4. Load it into `renderer/index.html` and inspect every scene and transition.
+5. Scrub to confirm reveals and scene timing; check mobile responsiveness if relevant.
+6. If recording is requested, use the WebM control and verify the downloaded file. Explain that it is silent canvas capture unless narration is separately added.
+
+## Accessibility and clarity
+
+Use high contrast, large text, plain language, and more than color to distinguish important items. Do not flash or rapidly move content. Keep a learner-facing pace and include meaningful pauses. For sensitive or high-stakes subjects, use careful qualifications and direct learners to appropriate authoritative guidance.
 
 ## Quality bar
 
-A good ChalkTeach lesson should leave the learner able to explain the central idea in their own words—not merely remember what appeared on the board.
+The learner should be able to explain the central idea in their own words or apply it to a fresh example—not merely recall what appeared on the board.
