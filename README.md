@@ -8,7 +8,7 @@ A reusable AI skill for creating beginner-friendly educational explainers in a h
 - Writes complete, speakable narration and a timed storyboard.
 - Designs progressive chalkboard visuals with a consistent visual language.
 - Produces structured lesson JSON for the included renderer.
-- Plays the lesson in a browser with scene navigation and timeline scrubbing.
+- Plays the lesson in a browser with scene navigation, timeline scrubbing, and optional spoken narration using built-in browser voices.
 - Records the canvas animation to WebM in browsers that support MediaRecorder.
 
 ## Quick start
@@ -47,9 +47,9 @@ Example prompt:
 
 This is a working visual prototype, not a complete automated video-production pipeline.
 
-- No text-to-speech or generated narration audio.
-- No audio waveform / narration synchronization.
-- WebM recording is silent canvas capture and runs in real time.
+- Spoken narration uses the browser's built-in SpeechSynthesis voices during playback (no API key required).
+- No downloadable narration audio track or audio/video muxing yet.
+- WebM recording is still silent canvas capture and runs in real time; live speech is not included.
 - No MP4 export or automated FFmpeg pipeline.
 - No automatic diagram layout; lesson elements use explicit canvas coordinates.
 - Browser recording support varies by browser.
