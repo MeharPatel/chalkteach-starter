@@ -58,7 +58,8 @@
           "align": "center",
           "at": 17
         }
-      ]
+      ],
+      "narration": "Imagine you have a phone book with hundreds of names. You want Meera’s number. Scanning every name one by one takes time. What if we could jump close to the answer straight away?"
     },
     {
       "title": "Key and value",
@@ -113,7 +114,8 @@
           "align": "center",
           "at": 14
         }
-      ]
+      ],
+      "narration": "A hash table stores information as key and value pairs. The key is what we search for, like Meera’s name. The value is the information we want, like her phone number."
     },
     {
       "title": "The hash function",
@@ -180,7 +182,8 @@
           "align": "center",
           "at": 20
         }
-      ]
+      ],
+      "narration": "Here is the clever part. A hash function takes the key and converts it into a number. We use that number as an index in an array. In this example, Meera maps to index two."
     },
     {
       "title": "Store at an index",
@@ -307,7 +310,8 @@
           "align": "center",
           "at": 13
         }
-      ]
+      ],
+      "narration": "Our array has numbered slots. Since the hash function returned two, we store the key and its value in slot two. Later, we can hash the same key again and go directly to that location."
     },
     {
       "title": "What about collisions?",
@@ -363,7 +367,8 @@
           "align": "center",
           "at": 20
         }
-      ]
+      ],
+      "narration": "But what if two different keys produce the same index? That is called a collision. Hash tables handle collisions with strategies such as chaining, where a slot holds a small collection, or probing, where we look for another available slot."
     },
     {
       "title": "The big picture",
@@ -430,7 +435,8 @@
           "align": "center",
           "at": 16
         }
-      ]
+      ],
+      "narration": "So that is the big idea. We start with a key, pass it through a hash function, get an index, and use that index to find the value. Hash tables make lookups fast on average. The key takeaway: key, hash, index, value."
     }
   ]
 }
