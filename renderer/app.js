@@ -26,6 +26,47 @@ function frame(now){if(!playing)return;if(!last)last=now;elapsed=Math.min(lesson
 function play(){if(playing){playing=false;cancelAnimationFrame(raf);last=0;stopSpeech();$('play').textContent='▶ Play';return;}if(elapsed>=lesson.duration)elapsed=0;playing=true;last=0;lastSpokenScene=-1;$('play').textContent='Ⅱ Pause';raf=requestAnimationFrame(frame);}
 function load(data){lesson=normalize(data);elapsed=0;playing=false;cancelAnimationFrame(raf);stopSpeech();$('play').textContent='▶ Play';$('title').textContent=lesson.title||'Untitled lesson';$('objective').textContent=lesson.objective||'Follow the lesson, one chalk mark at a time.';$('scenes').innerHTML='';lesson.scenes.forEach((s,i)=>{const li=document.createElement('li'),b=document.createElement('button'),n=document.createElement('b'),span=document.createElement('span');n.textContent=String(i+1).padStart(2,'0');span.textContent=s.title||'Scene '+(i+1);b.append(n,span);b.addEventListener('click',()=>{elapsed=s.start;stopSpeech();ui();});li.append(b);$('scenes').append(li);});$('seek').max=lesson.duration;$('clock').textContent='0:00 / '+time(lesson.duration);$('status').textContent='Loaded: '+lesson.title;ui();}
 $('play').addEventListener('click',play);$('speak').addEventListener('click',()=>{if(!speechSupported){$('status').textContent='Speech is not supported in this browser. Try the latest Chrome or Edge.';return;}speechOn=!speechOn;$('speak').setAttribute('aria-pressed',String(speechOn));$('speak').textContent=speechOn?'🔊 Speak: On':'🔊 Speak: Off';if(!speechOn)stopSpeech();else if(playing){lastSpokenScene=-1;draw(elapsed);$('status').textContent='Narration enabled.';}else{$('status').textContent='Narration enabled — press Play to hear the lesson.';}});$('restart').addEventListener('click',()=>{elapsed=0;playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play';ui();});$('seek').addEventListener('input',e=>{elapsed=+e.target.value;ui();});$('fullscreen').addEventListener('click',()=>document.querySelector('.frame').requestFullscreen?.());$('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{load(JSON.parse(await f.text()));}catch(err){$('status').textContent='Could not load lesson: '+err.message;}e.target.value='';});
-$('record').addEventListener('click',async()=>{if(recorder?.state==='recording'){recorder.stop();return;}if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='This browser does not support WebM recording.';return;}elapsed=0;stopSpeech();ui();const stream=canvas.captureStream(30);chunks=[];try{recorder=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm'});}catch(e){$('status').textContent='Recording is unavailable: '+e.message;return;}recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};recorder.onstop=()=>{playing=false;stopSpeech();cancelAnimationFrame(raf);$('record').textContent='● Record WebM';$('record').classList.remove('active');const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(lesson.title||'chalkteach-lesson').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);stream.getTracks().forEach(t=>t.stop());$('status').textContent='Recording saved as WebM.';};recorder.start();$('record').textContent='■ Stop & save';$('record').classList.add('active');$('status').textContent='Recording in real time — keep this tab open.';playing=true;last=0;lastSpokenScene=-1;const old=frame;function recordFrame(now){if(!playing||recorder.state!=='recording')return;if(!last)last=now;elapsed=Math.min(lesson.duration,elapsed+(now-last)/1000);last=now;ui();if(elapsed>=lesson.duration){playing=false;recorder.stop();return;}raf=requestAnimationFrame(recordFrame);}raf=requestAnimationFrame(recordFrame);});
+$('record').addEventListener('click',async()=>{
+if(recorder?.state==='recording'){recorder.stop();return;}
+if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='This browser does not support WebM recording.';return;}
+let tabCapture=null,stream=null;
+try{
+  if(speechOn){
+    if(!navigator.mediaDevices?.getDisplayMedia)throw Error('This browser cannot capture tab audio. Try desktop Chrome or Edge.');
+    $('status').textContent='Choose this browser tab and enable “Share tab audio” to include the narration.';
+    tabCapture=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
+    if(!tabCapture.getAudioTracks().length){tabCapture.getTracks().forEach(t=>t.stop());throw Error('No tab audio was shared. Select this tab and enable “Share tab audio”, then try again.');}
+  }
+  elapsed=0;stopSpeech();ui();stream=canvas.captureStream(30);
+  if(tabCapture)tabCapture.getAudioTracks().forEach(t=>stream.addTrack(t));
+  chunks=[];
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?'video/webm;codecs=vp9,opus':(MediaRecorder.isTypeSupported('video/webm;codecs=vp8,opus')?'video/webm;codecs=vp8,opus':'video/webm');
+  recorder=new MediaRecorder(stream,{mimeType:mime});
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  recorder.onstop=()=>{
+    playing=false;stopSpeech();cancelAnimationFrame(raf);
+    $('record').textContent='● Record WebM';$('record').classList.remove('active');
+    const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=(lesson.title||'chalkteach-lesson').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.webm';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    stream?.getTracks().forEach(t=>t.stop());tabCapture?.getTracks().forEach(t=>t.stop());
+    $('status').textContent=speechOn?'Recording saved as WebM with captured tab audio (check playback).':'Recording saved as silent WebM.';
+  };
+  recorder.onerror=e=>{$('status').textContent='Recording error: '+(e.error?.message||'unknown error');};
+  recorder.start();$('record').textContent='■ Stop & save';$('record').classList.add('active');
+  $('status').textContent=speechOn?'Recording board + tab audio. Keep this tab open and do not stop sharing.':'Recording board animation without narration.';
+  playing=true;last=0;lastSpokenScene=-1;
+  function recordFrame(now){
+    if(!playing||recorder.state!=='recording')return;
+    if(!last)last=now;elapsed=Math.min(lesson.duration,elapsed+(now-last)/1000);last=now;ui();
+    if(elapsed>=lesson.duration){playing=false;recorder.stop();return;}
+    raf=requestAnimationFrame(recordFrame);
+  }
+  raf=requestAnimationFrame(recordFrame);
+}catch(e){
+  tabCapture?.getTracks().forEach(t=>t.stop());stream?.getTracks().forEach(t=>t.stop());
+  $('status').textContent='Could not start recording: '+e.message;
+}
+});
 load(demo);
 })();
