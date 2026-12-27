@@ -17,7 +17,7 @@ A reusable AI skill for creating beginner-friendly educational explainers in a h
 2. Press **Play** to see the built-in “How hash tables work” demo.
 3. Use the timeline or storyboard list to jump around.
 4. Choose **Open lesson JSON** to load another lesson.
-5. Press **Record WebM** to capture the visual animation in real time. Keep the tab open until it finishes.
+5. Turn **Speak** on, press **Record WebM**, then choose the current browser tab and enable **Share tab audio** when prompted. This lets the WebM capture the board video plus browser tab audio. Keep the tab open until it finishes and play the downloaded file to verify sound.
 
 If opening the file directly causes browser restrictions, run a local static server from the repository root, for example:
 
@@ -48,8 +48,8 @@ Example prompt:
 This is a working visual prototype, not a complete automated video-production pipeline.
 
 - Spoken narration uses the browser's built-in SpeechSynthesis voices during playback (no API key required).
-- No downloadable narration audio track or audio/video muxing yet.
-- WebM recording is still silent canvas capture and runs in real time; live speech is not included.
+- Narration can be included in WebM through browser tab-audio capture when supported; the user must grant tab sharing and enable tab audio.
+- Capture depends on browser support and speech routing, so always test the downloaded WebM. No separate narration audio export or MP4 export yet.
 - No MP4 export or automated FFmpeg pipeline.
 - No automatic diagram layout; lesson elements use explicit canvas coordinates.
 - Browser recording support varies by browser.
