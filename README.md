@@ -17,7 +17,7 @@ A reusable AI skill for creating beginner-friendly educational explainers in a h
 2. Press **Play** to see the built-in “How hash tables work” demo.
 3. Use the timeline or storyboard list to jump around.
 4. Choose **Open lesson JSON** to load another lesson.
-5. Turn **Speak** on, press **Record WebM**, then choose the current browser tab and enable **Share tab audio** when prompted. This lets the WebM capture the board video plus browser tab audio. Keep the tab open until it finishes and play the downloaded file to verify sound.
+5. Turn **Speak** on, press **Record WebM**, then choose the current browser tab and enable **Share tab audio** when prompted. This lets the WebM capture the board video plus browser tab audio. With Speak on, the board waits at scene boundaries until each narration segment finishes, keeping explanations aligned with the visuals. Keep the tab open until it finishes and play the downloaded file to verify sound.
 
 If opening the file directly causes browser restrictions, run a local static server from the repository root, for example:
 
