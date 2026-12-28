@@ -79,7 +79,7 @@ The repository includes a no-build browser renderer in `renderer/`. It runs loca
 
 The renderer currently supports:
 - 1920×1080 (16:9) chalkboard canvas, scaled responsively.
-- Progressive chalk-style text, lines, arrows, rectangles, and circles.
+- Progressive chalk-style text, lines, arrows, rectangles, circles, animated underlines, glowing highlight boxes, and chalkboard erase wipes.
 - Play, pause, restart, timeline scrubbing, and scene navigation.
 - Loading a lesson JSON file from the browser.
 - Real-time browser recording using MediaRecorder: MP4 where the browser supports it, otherwise WebM.
@@ -122,11 +122,14 @@ Rules:
 - Coordinates use a 1920×1080 canvas. Origin (0,0) is top-left.
 - Duration and scene boundaries are seconds. Scene start/end times must be ordered, positive-length, and within total duration. Keep scenes contiguous for a complete lesson.
 - `at` is the reveal offset in seconds from that scene's start.
-- Supported element types: `text`, `line`, `arrow`, `rect`, `circle`.
+- Supported element types: `text`, `line`, `arrow`, `rect`, `circle`, `underline`, `highlight`, and `erase`.
 - Text fields: `text,x,y,size,color,align,at`; align is `left`, `center`, or `right`.
 - Line/arrow fields: `x1,y1,x2,y2,color,width,at`.
 - Rectangle fields: `x,y,w,h,color,width,at`.
 - Circle fields: `x,y,r,color,width,at`.
+- Underline fields: `x,y,w,color,width,at`; the chalk line draws from left to right.
+- Highlight fields: `x,y,w,h,color,width,at`; a glowing outline draws around an important item.
+- Erase fields: `x,y,w,h,at`; a board-colored wipe progressively clears a rectangular region. Place erase elements after the marks they should remove and before anything that should remain visible.
 - Palette names: `white`, `yellow`, `blue`, `pink`. Hex colors may also be used.
 - Keep text concise and inside the board safe area (roughly x=100–1820, y=100–980). Avoid overlaps.
 - Use stable, consistent positions when a concept persists across scenes. The current renderer redraws each scene independently; do not assume objects persist automatically between scenes.
@@ -136,7 +139,7 @@ Rules:
 ### Renderer handoff process
 
 1. Finish and fact-check the lesson before creating JSON.
-2. Map each visual beat to a supported primitive. Prefer a few clear elements over many decorative ones.
+2. Map each visual beat to a supported primitive. Use underlines and highlight boxes to direct attention, and erase wipes to revise or clear a previous mark. Place erase actions in draw order after the content they remove. Prefer a few clear elements over many decorative ones.
 3. Create the JSON with the exact schema and complete timeline.
 4. Load it into `renderer/index.html` and inspect every scene and transition.
 5. Scrub to confirm reveals and scene timing; check mobile responsiveness if relevant.
