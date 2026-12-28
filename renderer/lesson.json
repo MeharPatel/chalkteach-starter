@@ -57,6 +57,25 @@
           "color": "blue",
           "align": "center",
           "at": 17
+        },
+        {
+          "type": "underline",
+          "x": 810,
+          "y": 478,
+          "w": 300,
+          "color": "yellow",
+          "width": 5,
+          "at": 9
+        },
+        {
+          "type": "highlight",
+          "x": 790,
+          "y": 475,
+          "w": 340,
+          "h": 72,
+          "color": "blue",
+          "width": 4,
+          "at": 14
         }
       ],
       "narration": "Imagine you have a phone book with hundreds of names. You want Meera’s number. Scanning every name one by one takes time. What if we could jump close to the answer straight away?"
@@ -112,6 +131,25 @@
           "size": 43,
           "color": "white",
           "align": "center",
+          "at": 14
+        },
+        {
+          "type": "underline",
+          "x": 810,
+          "y": 478,
+          "w": 300,
+          "color": "yellow",
+          "width": 5,
+          "at": 9
+        },
+        {
+          "type": "highlight",
+          "x": 790,
+          "y": 475,
+          "w": 340,
+          "h": 72,
+          "color": "blue",
+          "width": 4,
           "at": 14
         }
       ],
@@ -181,6 +219,15 @@
           "color": "yellow",
           "align": "center",
           "at": 20
+        },
+        {
+          "type": "underline",
+          "x": 810,
+          "y": 478,
+          "w": 300,
+          "color": "yellow",
+          "width": 5,
+          "at": 9
         }
       ],
       "narration": "Here is the clever part. A hash function takes the key and converts it into a number. We use that number as an index in an array. In this example, Meera maps to index two."
@@ -366,6 +413,16 @@
           "color": "white",
           "align": "center",
           "at": 20
+        },
+        {
+          "type": "highlight",
+          "x": 730,
+          "y": 645,
+          "w": 460,
+          "h": 90,
+          "color": "pink",
+          "width": 5,
+          "at": 16
         }
       ],
       "narration": "But what if two different keys produce the same index? That is called a collision. Hash tables handle collisions with strategies such as chaining, where a slot holds a small collection, or probing, where we look for another available slot."
