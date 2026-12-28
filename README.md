@@ -9,7 +9,7 @@ A reusable AI skill for creating beginner-friendly educational explainers in a h
 - Designs progressive chalkboard visuals with a consistent visual language.
 - Produces structured lesson JSON for the included renderer.
 - Plays the lesson in a browser with scene navigation, timeline scrubbing, and optional spoken narration using built-in browser voices.
-- Records the canvas animation to WebM in browsers that support MediaRecorder.
+- Records the canvas animation to MP4 when the browser supports MP4 MediaRecorder output, otherwise falls back to WebM.
 
 ## Quick start
 
@@ -17,7 +17,7 @@ A reusable AI skill for creating beginner-friendly educational explainers in a h
 2. Press **Play** to see the built-in “How hash tables work” demo.
 3. Use the timeline or storyboard list to jump around.
 4. Choose **Open lesson JSON** to load another lesson.
-5. Turn **Speak** on, press **Record WebM**, then choose the current browser tab and enable **Share tab audio** when prompted. This lets the WebM capture the board video plus browser tab audio. With Speak on, the board waits at scene boundaries until each narration segment finishes, keeping explanations aligned with the visuals. Keep the tab open until it finishes and play the downloaded file to verify sound.
+5. Turn **Speak** on, press **Record Video**, then choose the current browser tab and enable **Share tab audio** when prompted. This lets the WebM capture the board video plus browser tab audio. With Speak on, the board waits at scene boundaries until each narration segment finishes, keeping explanations aligned with the visuals. Keep the tab open until it finishes and play the downloaded file to verify sound.
 
 If opening the file directly causes browser restrictions, run a local static server from the repository root, for example:
 
@@ -41,15 +41,15 @@ Example prompt:
 - Chalk-style progressive reveal for text, lines, arrows, rectangles, and circles.
 - Play, pause, restart, timeline seek, and scene selection.
 - Load a lesson JSON file from disk.
-- Real-time WebM recording from the browser canvas.
+- Real-time browser recording: MP4 where MediaRecorder supports it, otherwise WebM.
 
 ## Current limitations
 
 This is a working visual prototype, not a complete automated video-production pipeline.
 
 - Spoken narration uses the browser's built-in SpeechSynthesis voices during playback (no API key required).
-- Narration can be included in WebM through browser tab-audio capture when supported; the user must grant tab sharing and enable tab audio.
-- Capture depends on browser support and speech routing, so always test the downloaded WebM. No separate narration audio export or MP4 export yet.
+- Narration can be included in the recording through browser tab-audio capture when supported; the user must grant tab sharing and enable tab audio.
+- MP4 output depends on native browser MediaRecorder support. Unsupported browsers automatically receive WebM instead. Capture and audio routing vary, so always test the downloaded file. No separate narration audio export or transcoding pipeline yet.
 - No MP4 export or automated FFmpeg pipeline.
 - No automatic diagram layout; lesson elements use explicit canvas coordinates.
 - Browser recording support varies by browser.
@@ -88,5 +88,5 @@ renderer/lesson.json               Editable hash-table demo
 - [x] Play, pause, timeline seek, scene navigation, JSON loading.
 - [x] Browser WebM canvas capture.
 - [ ] Narration generation and audio timing.
-- [ ] Audio + visual muxing and verified MP4 export.
+- [x] Browser-native MP4 recording where supported, with WebM fallback.
 - [ ] Automated renderer tests and richer chalk drawing / erase effects.
