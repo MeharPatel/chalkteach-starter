@@ -291,6 +291,26 @@
       "end": 98,
       "elements": [
         {
+          "type": "equation",
+          "text": "hash(\"Meera\") = 2",
+          "x": 960,
+          "y": 245,
+          "size": 62,
+          "color": "yellow",
+          "align": "center",
+          "at": 3
+        },
+        {
+          "type": "equation",
+          "text": "array[2] = Meera → number",
+          "x": 960,
+          "y": 600,
+          "size": 50,
+          "color": "white",
+          "align": "center",
+          "at": 11
+        },
+        {
           "type": "text",
           "text": "INDEX",
           "x": 960,
