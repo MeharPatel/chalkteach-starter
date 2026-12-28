@@ -41,21 +41,26 @@ try{
   elapsed=0;stopSpeech();ui();stream=canvas.captureStream(30);
   if(tabCapture)tabCapture.getAudioTracks().forEach(t=>stream.addTrack(t));
   chunks=[];
-  const mp4Types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4'];\n  const webmTypes=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];\n  const mime=[...mp4Types,...webmTypes].find(type=>MediaRecorder.isTypeSupported(type));\n  if(!mime)throw Error('This browser cannot record MP4 or WebM with MediaRecorder. Try an updated Chrome, Edge, or Safari.');\n  const outputFormat=mime.startsWith('video/mp4')?'MP4':'WebM';
+  const mp4Types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4'];
+  const webmTypes=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  const mime=[...mp4Types,...webmTypes].find(type=>MediaRecorder.isTypeSupported(type));
+  if(!mime)throw Error('This browser cannot record MP4 or WebM with MediaRecorder. Try an updated Chrome, Edge, or Safari.');
+  const outputFormat=mime.startsWith('video/mp4')?'MP4':'WebM';
   recorder=new MediaRecorder(stream,{mimeType:mime});
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
   recorder.onstop=()=>{
     playing=false;stopSpeech();cancelAnimationFrame(raf);
     $('record').textContent='● Record Video';$('record').classList.remove('active');
-    const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');
-    a.href=url;a.download=(lesson.title||'chalkteach-lesson').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.webm';a.click();
+    const actualType=recorder.mimeType||mime,blob=new Blob(chunks,{type:actualType}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    const extension=actualType.startsWith('video/mp4')?'mp4':'webm';
+    a.href=url;a.download=(lesson.title||'chalkteach-lesson').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.'+extension;a.click();
     setTimeout(()=>URL.revokeObjectURL(url),30000);
     stream?.getTracks().forEach(t=>t.stop());tabCapture?.getTracks().forEach(t=>t.stop());
     $('status').textContent='Saved '+extension.toUpperCase()+(speechOn?' with captured tab audio. Play the file to verify sound.':'.');
   };
   recorder.onerror=e=>{$('status').textContent='Recording error: '+(e.error?.message||'unknown error');};
   recorder.start();$('record').textContent='■ Stop & save';$('record').classList.add('active');
-  $('status').textContent=speechOn?'Recording board + tab audio. Keep this tab open and do not stop sharing.':'Recording board animation without narration.';
+  $('status').textContent='Recording '+outputFormat+(speechOn?' with tab audio. Keep this tab open and do not stop sharing.':' without narration.');
   playing=true;last=0;lastSpokenScene=-1;
   function recordFrame(now){if(!playing||recorder.state!=='recording')return;tick(now,true);}
   raf=requestAnimationFrame(recordFrame);
