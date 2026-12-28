@@ -38,7 +38,7 @@ Example prompt:
 ## Renderer features
 
 - Responsive 16:9 canvas at 1920×1080 internal resolution.
-- Chalk-style progressive reveal for text, lines, arrows, rectangles, and circles.
+- Chalk-style progressive reveal for text, lines, arrows, rectangles, and circles, with underline, highlight, and erase actions.
 - Play, pause, restart, timeline seek, and scene selection.
 - Load a lesson JSON file from disk.
 - Real-time browser recording: MP4 where MediaRecorder supports it, otherwise WebM.
@@ -51,7 +51,7 @@ This is a working visual prototype, not a complete automated video-production pi
 - Narration can be included in the recording through browser tab-audio capture when supported; the user must grant tab sharing and enable tab audio.
 - MP4 output depends on native browser MediaRecorder support. Unsupported browsers automatically receive WebM instead. Capture and audio routing vary, so always test the downloaded file. No separate narration audio export or transcoding pipeline yet.
 - No MP4 export or automated FFmpeg pipeline.
-- No automatic diagram layout; lesson elements use explicit canvas coordinates.
+- No automatic diagram layout; lesson elements use explicit canvas coordinates. Erase wipes are rectangular and should be placed after the marks they clear in the element order.
 - Browser recording support varies by browser.
 
 Do not describe a silent WebM as a narrated explainer. Add and validate an audio/video pipeline as a separate milestone.
@@ -89,4 +89,5 @@ renderer/lesson.json               Editable hash-table demo
 - [x] Browser WebM canvas capture.
 - [ ] Narration generation and audio timing.
 - [x] Browser-native MP4 recording where supported, with WebM fallback.
-- [ ] Automated renderer tests and richer chalk drawing / erase effects.
+- [x] Richer chalk gestures: progressive underlines, glowing highlights, and rectangular erase wipes.
+- [ ] Automated renderer tests and more advanced hand-drawn animation effects.
