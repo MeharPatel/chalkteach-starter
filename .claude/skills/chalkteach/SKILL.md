@@ -79,12 +79,12 @@ The repository includes a no-build browser renderer in `renderer/`. It runs loca
 
 The renderer currently supports:
 - 1920×1080 (16:9) chalkboard canvas, scaled responsively.
-- Progressive chalk-style text, lines, arrows, rectangles, circles, animated underlines, glowing highlight boxes, chalkboard erase wipes, rounded diagram nodes, and animated connectors.
+- Progressive chalk-style text, lines, arrows, rectangles, circles, animated underlines, glowing highlight boxes, chalkboard erase wipes, rounded diagram nodes, animated connectors, and progressive equation writing.
 - Play, pause, restart, timeline scrubbing, and scene navigation.
 - Loading a lesson JSON file from the browser.
 - Real-time browser recording using MediaRecorder: MP4 where the browser supports it, otherwise WebM.
 
-The renderer can speak scene narration through the browser's built-in SpeechSynthesis voices when the Speak toggle is enabled. In narration-led playback, scene progression waits for the current utterance to finish before advancing, preventing the next scene from interrupting a longer explanation. This requires a browser with speech synthesis support and an available voice; voice selection depends on the operating system/browser. When recording with Speak enabled, the renderer can request browser tab sharing and add the shared tab's audio track to the WebM. The user must select the current tab and enable its audio-sharing checkbox; this depends on browser support and must be verified by playing the downloaded file. It does **not** generate a separate downloadable narration audio track, synchronize an imported voice track, or guarantee MP4 output. The recorder checks supported MIME types at runtime and falls back to WebM when native MP4 recording is unavailable; it does not transcode WebM to MP4. Tab-audio capture is browser-dependent and is not guaranteed to capture every system speech voice. Speech timing is event-driven per scene; the board can hold at a scene's final state while a longer narration finishes. WebM recording still captures the visual canvas only and runs in real time; the browser tab must remain open. Do not claim MP4 output on a browser that falls back to WebM; check the downloaded extension and play the result.
+The renderer uses the Patrick Hand web font when online, with handwritten-style system fallbacks. Drawing reveals are quicker (about 0.6 seconds per mark). When Speak is enabled, a scene advances as soon as its narration finishes, reducing silent gaps. Without Speak, authored scene timings control pacing. The renderer can speak scene narration through the browser's built-in SpeechSynthesis voices when the Speak toggle is enabled. In narration-led playback, scene progression waits for the current utterance to finish before advancing, preventing the next scene from interrupting a longer explanation. This requires a browser with speech synthesis support and an available voice; voice selection depends on the operating system/browser. When recording with Speak enabled, the renderer can request browser tab sharing and add the shared tab's audio track to the WebM. The user must select the current tab and enable its audio-sharing checkbox; this depends on browser support and must be verified by playing the downloaded file. It does **not** generate a separate downloadable narration audio track, synchronize an imported voice track, or guarantee MP4 output. The recorder checks supported MIME types at runtime and falls back to WebM when native MP4 recording is unavailable; it does not transcode WebM to MP4. Tab-audio capture is browser-dependent and is not guaranteed to capture every system speech voice. Speech timing is event-driven per scene; the board can hold at a scene's final state while a longer narration finishes. WebM recording still captures the visual canvas only and runs in real time; the browser tab must remain open. Do not claim MP4 output on a browser that falls back to WebM; check the downloaded extension and play the result.
 
 ### Renderer JSON schema
 
@@ -122,8 +122,9 @@ Rules:
 - Coordinates use a 1920×1080 canvas. Origin (0,0) is top-left.
 - Duration and scene boundaries are seconds. Scene start/end times must be ordered, positive-length, and within total duration. Keep scenes contiguous for a complete lesson.
 - `at` is the reveal offset in seconds from that scene's start.
-- Supported element types: `text`, `line`, `arrow`, `rect`, `circle`, `underline`, `highlight`, `erase`, `node`, and `connector`.
-- Text fields: `text,x,y,size,color,align,at`; align is `left`, `center`, or `right`.
+- Supported element types: `text`, `line`, `arrow`, `rect`, `circle`, `underline`, `highlight`, `erase`, `node`, `connector`, and `equation`.
+- Text fields: `text,x,y,size,color,align,at`; align is `left`, `center`, or `right`. Text reveals progressively in a chalk-style handwritten font.
+- Equation fields: `text,x,y,size,color,align,at`; equation strings reveal progressively like chalk being written. Use separate equation elements for each transformation step.
 - Line/arrow fields: `x1,y1,x2,y2,color,width,at`.
 - Rectangle fields: `x,y,w,h,color,width,at`.
 - Circle fields: `x,y,r,color,width,at`.
@@ -133,7 +134,7 @@ Rules:
 - Palette names: `white`, `yellow`, `blue`, `pink`. Hex colors may also be used.
 - Keep text concise and inside the board safe area (roughly x=100–1820, y=100–980). Avoid overlaps.
 - Use stable, consistent positions when a concept persists across scenes. The current renderer redraws each scene independently; do not assume objects persist automatically between scenes.
-- Use short labels; narration remains a separate deliverable and is not embedded or played by the current renderer.
+- Use short labels; narration remains a separate deliverable. Equation elements are progressive on-board writing, not a math typesetter; check symbols and line breaks carefully.
 - Validate the JSON by loading it into the renderer. If it fails, fix the structure rather than silently dropping elements.
 
 ### Renderer handoff process
