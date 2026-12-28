@@ -228,6 +228,59 @@
           "color": "yellow",
           "width": 5,
           "at": 9
+        },
+        {
+          "type": "node",
+          "label": "KEY",
+          "x": 230,
+          "y": 820,
+          "w": 280,
+          "h": 110,
+          "color": "yellow",
+          "size": 38,
+          "at": 2
+        },
+        {
+          "type": "connector",
+          "x1": 510,
+          "y1": 875,
+          "x2": 690,
+          "y2": 875,
+          "color": "blue",
+          "width": 7,
+          "at": 5
+        },
+        {
+          "type": "node",
+          "label": "HASH",
+          "x": 700,
+          "y": 820,
+          "w": 300,
+          "h": 110,
+          "color": "white",
+          "size": 38,
+          "at": 8
+        },
+        {
+          "type": "connector",
+          "x1": 1000,
+          "y1": 875,
+          "x2": 1180,
+          "y2": 875,
+          "color": "blue",
+          "width": 7,
+          "at": 11
+        },
+        {
+          "type": "node",
+          "label": "INDEX 2",
+          "x": 1190,
+          "y": 820,
+          "w": 330,
+          "h": 110,
+          "color": "yellow",
+          "size": 38,
+          "at": 14
         }
       ],
       "narration": "Here is the clever part. A hash function takes the key and converts it into a number. We use that number as an index in an array. In this example, Meera maps to index two."
