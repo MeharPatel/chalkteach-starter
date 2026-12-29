@@ -50,7 +50,10 @@ function drawChalkHand(x,y,size,color,wristAngle=0,settle=0){
  ctx.restore();ctx.restore();
 }
 function drawStrokeHand(e,progress,color){
- const p=1-Math.pow(1-progress,1.25),now=performance.now()/1000;
+ // Derive every pose from progress so seeking and recording reproduce the same motion.
+ // The hand lifts away during the first/last part of a mark, then settles at the stroke end.
+ const p=1-Math.pow(1-progress,1.25);
+ const active=progress>0.045&&progress<0.94;
  let x=e.x||0,y=e.y||0,angle=0,show=true;
  if(e.type==='line'||e.type==='arrow'||e.type==='connector'){
   const dx=(e.x2||0)-(e.x1||0),dy=(e.y2||0)-(e.y1||0);
@@ -69,7 +72,11 @@ function drawStrokeHand(e,progress,color){
   else if((d-=h)<w){x=e.x+w-d;y=e.y+h;angle=Math.PI;}
   else{d-=w;x=e.x;y=e.y+h-d;angle=-Math.PI/2;}
  }else show=false;
- if(show&&progress>0&&progress<1)drawChalkHand(x,y,48,color,angle,now*2.4);
+ if(show&&active){
+  const travel=Math.sin(Math.PI*Math.min(1,Math.max(0,(progress-0.045)/0.895)));
+  const lift=(1-travel)*5;
+  drawChalkHand(x,y-lift,48,color,angle,travel*2.2);
+ }
 }
 function drawElement(e,progress){const alpha=Math.max(0,Math.min(1,progress));if(!alpha)return;ctx.save();ctx.globalAlpha=alpha;const col=colors[e.color]||e.color||colors.white;
 if(e.type==='text'||e.type==='equation'){
