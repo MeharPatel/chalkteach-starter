@@ -61,7 +61,11 @@ function drawStrokeHand(e,progress,color){
  }else if(e.type==='underline'){
   x=e.x+(e.w||0)*p;y=e.y;angle=0;
  }else if(e.type==='rect'||e.type==='highlight'){
-  x=e.x+(e.w||0)*p;y=e.y;angle=0;
+  const w=e.w||0,h=e.h||0,perimeter=2*(w+h);let d=perimeter*p;
+  if(d<w){x=e.x+d;y=e.y;angle=0;}
+  else if((d-=w)<h){x=e.x+w;y=e.y+d;angle=Math.PI/2;}
+  else if((d-=h)<w){x=e.x+w-d;y=e.y+h;angle=Math.PI;}
+  else{d-=w;x=e.x;y=e.y+h-d;angle=-Math.PI/2;}
  }else if(e.type==='circle'){
   const a=-Math.PI/2+Math.PI*2*p;
   x=e.x+Math.cos(a)*(e.r||0);y=e.y+Math.sin(a)*(e.r||0);angle=a+Math.PI/2;
@@ -121,7 +125,7 @@ if(e.type==='text'||e.type==='equation'){
   const handSeed=(lastChar.charCodeAt(0)*13+count*29)%97;
   const wristAngle=Math.sin(count*0.31)*0.055+(((handSeed%7)-3)*0.006);
   const settle=lastChar===' '?count*0.5:count*0.22;
-  drawChalkHand(tipX,tipY,size,col,wristAngle,settle);
+  drawChalkHand(tipX,tipY-(lastChar===' '?10:0),size,col,wristAngle,settle);
   ctx.restore();
  }
 }
