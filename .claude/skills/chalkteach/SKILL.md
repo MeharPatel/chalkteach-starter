@@ -153,3 +153,12 @@ Use high contrast, large text, plain language, and more than color to distinguis
 ## Quality bar
 
 The learner should be able to explain the central idea in their own words or apply it to a fresh example—not merely recall what appeared on the board.
+
+
+## Stroke-following hand and shape motion
+
+- During text/equation writing, keep the chalk hand aligned with the active character edge.
+- During lines, arrows, connectors, underlines, rectangles, highlights, circles, and diagram nodes, move the illustrated hand along the active stroke rather than leaving it at the text cursor.
+- Draw circles as a progressive arc from the top; do not reveal a full circle by merely scaling its radius.
+- Use eased movement for the hand tip and keep its orientation tangent to the current stroke. Keep hand movement subtle and avoid covering the mark being drawn.
+- Preserve pause, seek, playback, and recording determinism: derive hand position from animation progress, not from an independent timer.
