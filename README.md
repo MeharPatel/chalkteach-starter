@@ -51,8 +51,8 @@ This is a working visual prototype, not a complete automated video-production pi
 - Spoken narration uses the browser's built-in SpeechSynthesis voices during playback (no API key required).
 - Narration can be included in the recording through browser tab-audio capture when supported; the user must grant tab sharing and enable tab audio.
 - MP4 output depends on native browser MediaRecorder support. Unsupported browsers automatically receive WebM instead. Capture and audio routing vary, so always test the downloaded file. No separate narration audio export or transcoding pipeline yet.
-- No MP4 export or automated FFmpeg pipeline.
-- Diagram nodes and connectors are available, but layouts still use explicit canvas coordinates; there is no automatic graph layout. Text and equations write character-by-character at a length-based pace, with a moving chalk-tip cue; they use Kalam / Patrick Hand web fonts with handwritten local fallbacks. Chalk strokes have layered broken-dash texture and a subtle glow, and the board has low-contrast dust speckles. Erase wipes are rectangular and should be placed after the marks they clear in the element order.
+- No FFmpeg transcoding pipeline. MP4 is recorded only when the browser exposes a supported native MediaRecorder format; otherwise output is WebM.
+- Diagram nodes and connectors are available, but layouts still use explicit canvas coordinates; there is no automatic graph layout. The illustrated hand follows supported geometric strokes with a small lift/reposition phase; it remains a stylized 2D illustration, not a photorealistic hand. Text and equations write character-by-character at a length-based pace, with a moving chalk-tip cue; they use Kalam / Patrick Hand web fonts with handwritten local fallbacks. Chalk strokes have layered broken-dash texture and a subtle glow, and the board has low-contrast dust speckles. Erase wipes are rectangular and should be placed after the marks they clear in the element order.
 - Browser recording support varies by browser.
 
 Do not describe a silent WebM as a narrated explainer. Add and validate an audio/video pipeline as a separate milestone.
@@ -88,9 +88,11 @@ renderer/lesson.json               Editable hash-table demo
 - [x] Browser chalkboard renderer and demo lesson.
 - [x] Play, pause, timeline seek, scene navigation, JSON loading.
 - [x] Browser WebM canvas capture.
-- [ ] Narration generation and audio timing.
+- [ ] External AI narration generation and imported-audio synchronization (current speech is browser-native SpeechSynthesis).
 - [x] Browser-native MP4 recording where supported, with WebM fallback.
 - [x] Richer chalk gestures: progressive underlines, glowing highlights, and rectangular erase wipes.
 - [x] Animated diagram primitives: rounded nodes and progressive directional connectors.
 - [x] Progressive chalk-written equations, handwritten font styling, quicker mark reveals, and narration-led scene transitions to reduce dead air.
-- [ ] Automated renderer tests and more advanced hand-drawn animation effects.
+- [x] Add a Node-based lesson JSON/timeline validator and GitHub Actions workflow.
+- [x] Stroke-following hand motion with a small lift/reposition phase for drawn marks.
+- [ ] Run the GitHub Actions check and complete browser playback/recording regression tests.
