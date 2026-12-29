@@ -17,6 +17,23 @@ const demo={title:'How hash tables work',objective:'Understand how a key is conv
 function normalize(data){if(!data||!Array.isArray(data.scenes)||!data.scenes.length)throw Error('Lesson JSON needs a non-empty scenes array.');const duration=Number(data.duration)||Math.max(...data.scenes.map(s=>Number(s.end)||0));if(!(duration>0))throw Error('Lesson duration must be greater than zero.');let prev=0;for(const s of data.scenes){if(!Number.isFinite(+s.start)||!Number.isFinite(+s.end)||s.start<prev||s.end<=s.start||s.end>duration)throw Error('Scenes need ordered start/end times within the lesson duration.');if(!Array.isArray(s.elements))s.elements=[];if(s.narration!==undefined&&typeof s.narration!=='string')throw Error('Scene narration must be text.');prev=s.end;for(const e of s.elements){if(!['text','line','arrow','rect','circle','underline','highlight','erase','node','connector','equation'].includes(e.type))throw Error('Unsupported element type: '+e.type);if(!Number.isFinite(Number(e.at??0)))throw Error('Every element at value must be numeric.');}}return {...data,duration};}
 function fitText(text,maxWidth,size){ctx.font='500 '+size+'px '+chalkFont;while(ctx.measureText(text).width>maxWidth&&size>18){size-=2;ctx.font='500 '+size+'px '+chalkFont;}return size;}
 function strokePath(draw,color,width){ctx.save();const chalk=colors[color]||color||colors.white;ctx.strokeStyle=chalk;ctx.lineWidth=width||5;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=chalk;ctx.shadowBlur=1.8;ctx.setLineDash([10,2,1.5,2.5,6,1.5]);ctx.lineDashOffset=0.8;draw();ctx.shadowBlur=0;ctx.globalAlpha*=0.22;ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1,(width||5)*0.32);ctx.setLineDash([2,4,1,5]);ctx.lineDashOffset=2.3;ctx.stroke();ctx.setLineDash([]);ctx.restore();}
+function drawChalkHand(x,y,size,color){
+ const s=Math.max(0.72,Math.min(1.18,size/52));
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ // A small sleeve and hand silhouette, kept beside the writing tip.
+ ctx.globalAlpha=0.92;ctx.lineJoin='round';ctx.lineCap='round';
+ ctx.fillStyle='#c5a17e';ctx.strokeStyle='#6f5848';ctx.lineWidth=1.8;
+ ctx.beginPath();ctx.moveTo(8,25);ctx.lineTo(28,39);ctx.lineTo(43,24);ctx.lineTo(30,12);ctx.lineTo(20,14);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#40566a';ctx.strokeStyle='#243746';
+ ctx.beginPath();ctx.moveTo(25,35);ctx.lineTo(38,45);ctx.lineTo(51,29);ctx.lineTo(41,18);ctx.lineTo(32,22);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#d9b694';ctx.strokeStyle='#755d4b';
+ ctx.beginPath();ctx.moveTo(20,17);ctx.quadraticCurveTo(13,10,17,4);ctx.quadraticCurveTo(21,0,25,8);ctx.lineTo(33,17);ctx.quadraticCurveTo(40,11,44,17);ctx.quadraticCurveTo(49,23,42,31);ctx.lineTo(32,41);ctx.quadraticCurveTo(26,44,20,38);ctx.lineTo(9,29);ctx.quadraticCurveTo(5,23,10,19);ctx.quadraticCurveTo(14,16,20,22);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#f1e6d3';ctx.strokeStyle='#9c8e7c';ctx.lineWidth=1.4;
+ ctx.beginPath();ctx.moveTo(-1,3);ctx.lineTo(4,-1);ctx.lineTo(27,20);ctx.lineTo(23,25);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=5;
+ ctx.beginPath();ctx.moveTo(-1,3);ctx.lineTo(4,-1);ctx.lineTo(0,-7);ctx.closePath();ctx.fill();
+ ctx.restore();
+}
 function drawElement(e,progress){const alpha=Math.max(0,Math.min(1,progress));if(!alpha)return;ctx.save();ctx.globalAlpha=alpha;const col=colors[e.color]||e.color||colors.white;
 if(e.type==='text'||e.type==='equation'){
  const content=String(e.text||'');
@@ -56,6 +73,7 @@ if(e.type==='text'||e.type==='equation'){
    const dx=((count*13+k*19)%17)-8,dy=((count*7+k*11)%15)-7;
    ctx.globalAlpha=0.2;ctx.beginPath();ctx.arc(tipX+dx,tipY+dy,1.1+(k%2)*0.7,0,Math.PI*2);ctx.fill();
   }
+  drawChalkHand(tipX,tipY,size,col);
   ctx.restore();
  }
 }
