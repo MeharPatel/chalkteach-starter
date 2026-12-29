@@ -9,6 +9,7 @@ A reusable AI skill for creating beginner-friendly educational explainers in a h
 - Designs progressive chalkboard visuals with a consistent visual language.
 - Produces structured lesson JSON for the included renderer.
 - Plays the lesson in a browser with scene navigation, timeline scrubbing, and optional spoken narration using built-in browser voices.
+- Animates a chalk hand along text and drawn diagram strokes, with progressive circle arcs.
 - Records the canvas animation to MP4 when the browser supports MP4 MediaRecorder output, otherwise falls back to WebM.
 
 ## Quick start
