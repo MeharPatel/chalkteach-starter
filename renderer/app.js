@@ -18,21 +18,31 @@ function normalize(data){if(!data||!Array.isArray(data.scenes)||!data.scenes.len
 function fitText(text,maxWidth,size){ctx.font='500 '+size+'px '+chalkFont;while(ctx.measureText(text).width>maxWidth&&size>18){size-=2;ctx.font='500 '+size+'px '+chalkFont;}return size;}
 function strokePath(draw,color,width){ctx.save();const chalk=colors[color]||color||colors.white;ctx.strokeStyle=chalk;ctx.lineWidth=width||5;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=chalk;ctx.shadowBlur=1.8;ctx.setLineDash([10,2,1.5,2.5,6,1.5]);ctx.lineDashOffset=0.8;draw();ctx.shadowBlur=0;ctx.globalAlpha*=0.22;ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1,(width||5)*0.32);ctx.setLineDash([2,4,1,5]);ctx.lineDashOffset=2.3;ctx.stroke();ctx.setLineDash([]);ctx.restore();}
 function drawChalkHand(x,y,size,color){
- const s=Math.max(0.72,Math.min(1.18,size/52));
- ctx.save();ctx.translate(x,y);ctx.scale(s,s);
- // A small sleeve and hand silhouette, kept beside the writing tip.
- ctx.globalAlpha=0.92;ctx.lineJoin='round';ctx.lineCap='round';
- ctx.fillStyle='#c5a17e';ctx.strokeStyle='#6f5848';ctx.lineWidth=1.8;
- ctx.beginPath();ctx.moveTo(8,25);ctx.lineTo(28,39);ctx.lineTo(43,24);ctx.lineTo(30,12);ctx.lineTo(20,14);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.fillStyle='#40566a';ctx.strokeStyle='#243746';
- ctx.beginPath();ctx.moveTo(25,35);ctx.lineTo(38,45);ctx.lineTo(51,29);ctx.lineTo(41,18);ctx.lineTo(32,22);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.fillStyle='#d9b694';ctx.strokeStyle='#755d4b';
- ctx.beginPath();ctx.moveTo(20,17);ctx.quadraticCurveTo(13,10,17,4);ctx.quadraticCurveTo(21,0,25,8);ctx.lineTo(33,17);ctx.quadraticCurveTo(40,11,44,17);ctx.quadraticCurveTo(49,23,42,31);ctx.lineTo(32,41);ctx.quadraticCurveTo(26,44,20,38);ctx.lineTo(9,29);ctx.quadraticCurveTo(5,23,10,19);ctx.quadraticCurveTo(14,16,20,22);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.fillStyle='#f1e6d3';ctx.strokeStyle='#9c8e7c';ctx.lineWidth=1.4;
- ctx.beginPath();ctx.moveTo(-1,3);ctx.lineTo(4,-1);ctx.lineTo(27,20);ctx.lineTo(23,25);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=5;
- ctx.beginPath();ctx.moveTo(-1,3);ctx.lineTo(4,-1);ctx.lineTo(0,-7);ctx.closePath();ctx.fill();
- ctx.restore();
+ const s=Math.max(0.72,Math.min(1.05,size/54));
+ ctx.save();ctx.translate(x+3,y+2);ctx.scale(s,s);
+ // Keep the hand small and peripheral so it supports the writing rather than becoming a cartoon character.
+ ctx.lineCap='round';ctx.lineJoin='round';
+ // Sleeve and soft cuff.
+ const sleeve=ctx.createLinearGradient(24,24,52,50);sleeve.addColorStop(0,'#566b78');sleeve.addColorStop(1,'#263c4a');
+ ctx.fillStyle=sleeve;ctx.strokeStyle='rgba(12,24,30,.55)';ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.moveTo(23,29);ctx.quadraticCurveTo(34,25,43,34);ctx.lineTo(56,46);ctx.quadraticCurveTo(59,50,54,54);ctx.lineTo(43,60);ctx.quadraticCurveTo(39,62,35,58);ctx.lineTo(20,44);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.strokeStyle='rgba(230,230,220,.28)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(37,34);ctx.quadraticCurveTo(44,39,49,46);ctx.stroke();
+ // Palm: warm, gently shaded silhouette with rounded contours.
+ const skin=ctx.createLinearGradient(4,8,34,43);skin.addColorStop(0,'#edc6a4');skin.addColorStop(.55,'#c99572');skin.addColorStop(1,'#a87359');
+ ctx.fillStyle=skin;ctx.strokeStyle='rgba(73,48,38,.48)';ctx.lineWidth=1.35;
+ ctx.beginPath();ctx.moveTo(8,30);ctx.quadraticCurveTo(2,26,6,20);ctx.quadraticCurveTo(10,15,16,20);ctx.lineTo(19,23);ctx.lineTo(14,11);ctx.quadraticCurveTo(12,5,17,3);ctx.quadraticCurveTo(22,2,24,9);ctx.lineTo(30,22);ctx.lineTo(28,10);ctx.quadraticCurveTo(28,4,33,4);ctx.quadraticCurveTo(38,5,37,12);ctx.lineTo(39,25);ctx.lineTo(40,16);ctx.quadraticCurveTo(41,10,46,12);ctx.quadraticCurveTo(50,14,47,21);ctx.lineTo(44,36);ctx.quadraticCurveTo(42,45,33,49);ctx.quadraticCurveTo(25,53,18,46);ctx.lineTo(8,37);ctx.quadraticCurveTo(3,33,8,30);ctx.closePath();ctx.fill();ctx.stroke();
+ // Subtle finger creases and knuckle highlights.
+ ctx.strokeStyle='rgba(100,61,45,.34)';ctx.lineWidth=1.1;
+ ctx.beginPath();ctx.moveTo(21,25);ctx.quadraticCurveTo(25,22,29,25);ctx.moveTo(32,24);ctx.quadraticCurveTo(36,21,39,24);ctx.moveTo(11,31);ctx.quadraticCurveTo(15,28,19,32);ctx.stroke();
+ ctx.strokeStyle='rgba(255,235,211,.38)';ctx.lineWidth=1.7;
+ ctx.beginPath();ctx.moveTo(17,9);ctx.quadraticCurveTo(18,7,20,11);ctx.moveTo(31,9);ctx.quadraticCurveTo(33,8,34,12);ctx.stroke();
+ // Short, slightly angled chalk held between thumb and index finger.
+ ctx.save();ctx.translate(7,19);ctx.rotate(-0.58);
+ const chalk=ctx.createLinearGradient(-3,0,4,0);chalk.addColorStop(0,'#b8b4a7');chalk.addColorStop(.45,'#fff9e9');chalk.addColorStop(1,'#c9c4b8');
+ ctx.fillStyle=chalk;ctx.strokeStyle='rgba(65,61,52,.45)';ctx.lineWidth=1;
+ ctx.beginPath();ctx.moveTo(-2,-3);ctx.quadraticCurveTo(0,-4,3,-3);ctx.lineTo(27,-2);ctx.quadraticCurveTo(30,0,27,3);ctx.lineTo(2,4);ctx.quadraticCurveTo(-2,3,-2,-3);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=4;ctx.beginPath();ctx.moveTo(27,-2);ctx.lineTo(34,0);ctx.lineTo(27,3);ctx.closePath();ctx.fill();
+ ctx.restore();ctx.restore();
 }
 function drawElement(e,progress){const alpha=Math.max(0,Math.min(1,progress));if(!alpha)return;ctx.save();ctx.globalAlpha=alpha;const col=colors[e.color]||e.color||colors.white;
 if(e.type==='text'||e.type==='equation'){
