@@ -17,9 +17,14 @@ const demo={title:'How hash tables work',objective:'Understand how a key is conv
 function normalize(data){if(!data||!Array.isArray(data.scenes)||!data.scenes.length)throw Error('Lesson JSON needs a non-empty scenes array.');const duration=Number(data.duration)||Math.max(...data.scenes.map(s=>Number(s.end)||0));if(!(duration>0))throw Error('Lesson duration must be greater than zero.');let prev=0;for(const s of data.scenes){if(!Number.isFinite(+s.start)||!Number.isFinite(+s.end)||s.start<prev||s.end<=s.start||s.end>duration)throw Error('Scenes need ordered start/end times within the lesson duration.');if(!Array.isArray(s.elements))s.elements=[];if(s.narration!==undefined&&typeof s.narration!=='string')throw Error('Scene narration must be text.');prev=s.end;for(const e of s.elements){if(!['text','line','arrow','rect','circle','underline','highlight','erase','node','connector','equation'].includes(e.type))throw Error('Unsupported element type: '+e.type);if(!Number.isFinite(Number(e.at??0)))throw Error('Every element at value must be numeric.');}}return {...data,duration};}
 function fitText(text,maxWidth,size){ctx.font='500 '+size+'px '+chalkFont;while(ctx.measureText(text).width>maxWidth&&size>18){size-=2;ctx.font='500 '+size+'px '+chalkFont;}return size;}
 function strokePath(draw,color,width){ctx.save();const chalk=colors[color]||color||colors.white;ctx.strokeStyle=chalk;ctx.lineWidth=width||5;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=chalk;ctx.shadowBlur=1.8;ctx.setLineDash([10,2,1.5,2.5,6,1.5]);ctx.lineDashOffset=0.8;draw();ctx.shadowBlur=0;ctx.globalAlpha*=0.22;ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1,(width||5)*0.32);ctx.setLineDash([2,4,1,5]);ctx.lineDashOffset=2.3;ctx.stroke();ctx.setLineDash([]);ctx.restore();}
-function drawChalkHand(x,y,size,color){
- const s=Math.max(0.72,Math.min(1.05,size/54));
- ctx.save();ctx.translate(x+3,y+2);ctx.scale(s,s);
+function drawChalkHand(x,y,size,color,wristAngle=0,settle=0){
+ const s=Math.max(0.68,Math.min(0.92,size/62));
+ ctx.save();
+ // A small wrist-led movement: the hand rocks gently as the writer changes direction,
+ // then settles briefly at spaces instead of snapping to every new glyph.
+ ctx.translate(x+2+Math.sin(settle*0.7)*1.8,y+3+Math.cos(settle*0.55)*1.1);
+ ctx.rotate(wristAngle);
+ ctx.scale(s,s);
  // Keep the hand small and peripheral so it supports the writing rather than becoming a cartoon character.
  ctx.lineCap='round';ctx.lineJoin='round';
  // Sleeve and soft cuff.
@@ -83,7 +88,11 @@ if(e.type==='text'||e.type==='equation'){
    const dx=((count*13+k*19)%17)-8,dy=((count*7+k*11)%15)-7;
    ctx.globalAlpha=0.2;ctx.beginPath();ctx.arc(tipX+dx,tipY+dy,1.1+(k%2)*0.7,0,Math.PI*2);ctx.fill();
   }
-  drawChalkHand(tipX,tipY,size,col);
+  const lastChar=content[Math.max(0,count-1)]||' ';
+  const handSeed=(lastChar.charCodeAt(0)*13+count*29)%97;
+  const wristAngle=Math.sin(count*0.31)*0.055+(((handSeed%7)-3)*0.006);
+  const settle=lastChar===' '?count*0.5:count*0.22;
+  drawChalkHand(tipX,tipY,size,col,wristAngle,settle);
   ctx.restore();
  }
 }
