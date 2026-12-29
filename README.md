@@ -38,7 +38,7 @@ Example prompt:
 ## Renderer features
 
 - Responsive 16:9 canvas at 1920×1080 internal resolution.
-- Chalk-style progressive reveal for text, lines, arrows, rectangles, and circles, with underline, highlight, erase, rounded diagram nodes, and animated connectors, progressive equation writing, and live character-by-character chalk writing with a moving chalk tip.
+- Chalk-style progressive reveal for text, lines, arrows, rectangles, and circles, with underline, highlight, erase, rounded diagram nodes, and animated connectors, progressive equation writing, and live character-by-character chalk writing with a moving chalk tip, layered broken chalk strokes, powdery text edges, and subtle board dust.
 - Play, pause, restart, timeline seek, and scene selection.
 - Load a lesson JSON file from disk.
 - Real-time browser recording: MP4 where MediaRecorder supports it, otherwise WebM.
@@ -51,7 +51,7 @@ This is a working visual prototype, not a complete automated video-production pi
 - Narration can be included in the recording through browser tab-audio capture when supported; the user must grant tab sharing and enable tab audio.
 - MP4 output depends on native browser MediaRecorder support. Unsupported browsers automatically receive WebM instead. Capture and audio routing vary, so always test the downloaded file. No separate narration audio export or transcoding pipeline yet.
 - No MP4 export or automated FFmpeg pipeline.
-- Diagram nodes and connectors are available, but layouts still use explicit canvas coordinates; there is no automatic graph layout. Text and equations write character-by-character at a length-based pace, with a moving chalk-tip cue; they use a chalk-like web font with local fallbacks. Erase wipes are rectangular and should be placed after the marks they clear in the element order.
+- Diagram nodes and connectors are available, but layouts still use explicit canvas coordinates; there is no automatic graph layout. Text and equations write character-by-character at a length-based pace, with a moving chalk-tip cue; they use Kalam / Patrick Hand web fonts with handwritten local fallbacks. Chalk strokes have layered broken-dash texture and a subtle glow, and the board has low-contrast dust speckles. Erase wipes are rectangular and should be placed after the marks they clear in the element order.
 - Browser recording support varies by browser.
 
 Do not describe a silent WebM as a narrated explainer. Add and validate an audio/video pipeline as a separate milestone.
