@@ -18,69 +18,73 @@ function normalize(data){if(!data||!Array.isArray(data.scenes)||!data.scenes.len
 function fitText(text,maxWidth,size){ctx.font='500 '+size+'px '+chalkFont;while(ctx.measureText(text).width>maxWidth&&size>18){size-=2;ctx.font='500 '+size+'px '+chalkFont;}return size;}
 function strokePath(draw,color,width){ctx.save();const chalk=colors[color]||color||colors.white;ctx.strokeStyle=chalk;ctx.lineWidth=width||5;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=chalk;ctx.shadowBlur=1.8;ctx.setLineDash([10,2,1.5,2.5,6,1.5]);ctx.lineDashOffset=0.8;draw();ctx.shadowBlur=0;ctx.globalAlpha*=0.22;ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1,(width||5)*0.32);ctx.setLineDash([2,4,1,5]);ctx.lineDashOffset=2.3;ctx.stroke();ctx.setLineDash([]);ctx.restore();}
 function drawChalkHand(x,y,size,color,wristAngle=0,settle=0){
- const s=Math.max(0.68,Math.min(0.92,size/62));
- ctx.save();
- // A small wrist-led movement: the hand rocks gently as the writer changes direction,
- // then settles briefly at spaces instead of snapping to every new glyph.
- ctx.translate(x+2+Math.sin(settle*0.7)*1.8,y+3+Math.cos(settle*0.55)*1.1);
- ctx.rotate(wristAngle);
- ctx.scale(s,s);
- // Keep the hand small and peripheral so it supports the writing rather than becoming a cartoon character.
- ctx.lineCap='round';ctx.lineJoin='round';
- // Sleeve and soft cuff.
- const sleeve=ctx.createLinearGradient(24,24,52,50);sleeve.addColorStop(0,'#566b78');sleeve.addColorStop(1,'#263c4a');
- ctx.fillStyle=sleeve;ctx.strokeStyle='rgba(12,24,30,.55)';ctx.lineWidth=1.5;
- ctx.beginPath();ctx.moveTo(23,29);ctx.quadraticCurveTo(34,25,43,34);ctx.lineTo(56,46);ctx.quadraticCurveTo(59,50,54,54);ctx.lineTo(43,60);ctx.quadraticCurveTo(39,62,35,58);ctx.lineTo(20,44);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.strokeStyle='rgba(230,230,220,.28)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(37,34);ctx.quadraticCurveTo(44,39,49,46);ctx.stroke();
- // Palm: warm, gently shaded silhouette with rounded contours.
- const skin=ctx.createLinearGradient(4,8,34,43);skin.addColorStop(0,'#edc6a4');skin.addColorStop(.55,'#c99572');skin.addColorStop(1,'#a87359');
- ctx.fillStyle=skin;ctx.strokeStyle='rgba(73,48,38,.48)';ctx.lineWidth=1.35;
- ctx.beginPath();ctx.moveTo(8,30);ctx.quadraticCurveTo(2,26,6,20);ctx.quadraticCurveTo(10,15,16,20);ctx.lineTo(19,23);ctx.lineTo(14,11);ctx.quadraticCurveTo(12,5,17,3);ctx.quadraticCurveTo(22,2,24,9);ctx.lineTo(30,22);ctx.lineTo(28,10);ctx.quadraticCurveTo(28,4,33,4);ctx.quadraticCurveTo(38,5,37,12);ctx.lineTo(39,25);ctx.lineTo(40,16);ctx.quadraticCurveTo(41,10,46,12);ctx.quadraticCurveTo(50,14,47,21);ctx.lineTo(44,36);ctx.quadraticCurveTo(42,45,33,49);ctx.quadraticCurveTo(25,53,18,46);ctx.lineTo(8,37);ctx.quadraticCurveTo(3,33,8,30);ctx.closePath();ctx.fill();ctx.stroke();
- // Subtle finger creases and knuckle highlights.
- ctx.strokeStyle='rgba(100,61,45,.34)';ctx.lineWidth=1.1;
- ctx.beginPath();ctx.moveTo(21,25);ctx.quadraticCurveTo(25,22,29,25);ctx.moveTo(32,24);ctx.quadraticCurveTo(36,21,39,24);ctx.moveTo(11,31);ctx.quadraticCurveTo(15,28,19,32);ctx.stroke();
- ctx.strokeStyle='rgba(255,235,211,.38)';ctx.lineWidth=1.7;
- ctx.beginPath();ctx.moveTo(17,9);ctx.quadraticCurveTo(18,7,20,11);ctx.moveTo(31,9);ctx.quadraticCurveTo(33,8,34,12);ctx.stroke();
- // Short, slightly angled chalk held between thumb and index finger.
- ctx.save();ctx.translate(7,19);ctx.rotate(-0.58);
- const chalk=ctx.createLinearGradient(-3,0,4,0);chalk.addColorStop(0,'#b8b4a7');chalk.addColorStop(.45,'#fff9e9');chalk.addColorStop(1,'#c9c4b8');
- ctx.fillStyle=chalk;ctx.strokeStyle='rgba(65,61,52,.45)';ctx.lineWidth=1;
- ctx.beginPath();ctx.moveTo(-2,-3);ctx.quadraticCurveTo(0,-4,3,-3);ctx.lineTo(27,-2);ctx.quadraticCurveTo(30,0,27,3);ctx.lineTo(2,4);ctx.quadraticCurveTo(-2,3,-2,-3);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=4;ctx.beginPath();ctx.moveTo(27,-2);ctx.lineTo(34,0);ctx.lineTo(27,3);ctx.closePath();ctx.fill();
- ctx.restore();ctx.restore();
+ // The chalk nib is anchored at (x,y); the illustrated hand sits behind it.
+ const s=Math.max(0.82,Math.min(1.12,size/48));
+ ctx.save();ctx.translate(x,y);ctx.rotate(wristAngle);ctx.scale(s,s);
+ ctx.globalAlpha=1;ctx.lineCap='round';ctx.lineJoin='round';
+ // Chalk shaft, ending exactly at the current writing point.
+ ctx.save();ctx.rotate(-0.38);
+ const chalk=ctx.createLinearGradient(-36,-2,-2,2);
+ chalk.addColorStop(0,'#aaa99f');chalk.addColorStop(.45,'#fffdf0');chalk.addColorStop(1,'#d7d2c5');
+ ctx.fillStyle=chalk;ctx.strokeStyle='rgba(35,39,34,.8)';ctx.lineWidth=1.1;
+ ctx.beginPath();ctx.moveTo(-37,-4);ctx.quadraticCurveTo(-35,-6,-31,-5);ctx.lineTo(-3,-2);ctx.lineTo(0,0);ctx.lineTo(-3,3);ctx.lineTo(-32,5);ctx.quadraticCurveTo(-37,4,-37,-4);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=2;ctx.beginPath();ctx.arc(0,0,1.8,0,Math.PI*2);ctx.fill();ctx.restore();
+ // Cuff and sleeve, behind the palm.
+ const sleeve=ctx.createLinearGradient(4,23,35,49);sleeve.addColorStop(0,'#627786');sleeve.addColorStop(1,'#263c4a');
+ ctx.fillStyle=sleeve;ctx.strokeStyle='rgba(8,17,20,.85)';ctx.lineWidth=1.8;
+ ctx.beginPath();ctx.moveTo(4,28);ctx.quadraticCurveTo(17,22,27,32);ctx.lineTo(45,48);ctx.quadraticCurveTo(49,53,44,58);ctx.lineTo(34,67);ctx.quadraticCurveTo(29,70,24,65);ctx.lineTo(3,46);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.strokeStyle='rgba(235,240,236,.48)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(19,31);ctx.quadraticCurveTo(28,37,36,47);ctx.stroke();
+ // Palm and curled fingers. Opaque, crisp edges avoid the washed-out cursor look.
+ const skin=ctx.createLinearGradient(-18,4,22,47);skin.addColorStop(0,'#f1c9a6');skin.addColorStop(.52,'#d5a17e');skin.addColorStop(1,'#a96f56');
+ ctx.fillStyle=skin;ctx.strokeStyle='rgba(54,34,27,.9)';ctx.lineWidth=1.65;
+ ctx.beginPath();ctx.moveTo(-22,23);ctx.quadraticCurveTo(-25,16,-18,12);ctx.quadraticCurveTo(-13,9,-8,15);ctx.lineTo(-10,4);ctx.quadraticCurveTo(-8,-3,-2,-2);ctx.quadraticCurveTo(4,-1,2,7);ctx.lineTo(4,15);ctx.lineTo(7,4);ctx.quadraticCurveTo(10,-2,15,1);ctx.quadraticCurveTo(20,4,16,11);ctx.lineTo(15,21);ctx.lineTo(20,14);ctx.quadraticCurveTo(25,10,29,15);ctx.quadraticCurveTo(32,19,27,26);ctx.lineTo(20,40);ctx.quadraticCurveTo(14,51,2,51);ctx.quadraticCurveTo(-8,50,-14,41);ctx.lineTo(-23,31);ctx.quadraticCurveTo(-27,27,-22,23);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.strokeStyle='rgba(92,53,39,.62)';ctx.lineWidth=1.25;ctx.beginPath();ctx.moveTo(-8,17);ctx.quadraticCurveTo(-3,14,1,18);ctx.moveTo(7,17);ctx.quadraticCurveTo(11,14,15,18);ctx.moveTo(-18,28);ctx.quadraticCurveTo(-13,25,-9,29);ctx.stroke();
+ ctx.strokeStyle='rgba(255,239,220,.72)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-4,4);ctx.quadraticCurveTo(-2,2,0,6);ctx.moveTo(11,5);ctx.quadraticCurveTo(13,4,14,8);ctx.stroke();
+ // Thumb crosses over the shaft to make the grip legible.
+ ctx.fillStyle=skin;ctx.strokeStyle='rgba(54,34,27,.85)';ctx.lineWidth=1.3;
+ ctx.beginPath();ctx.moveTo(-19,22);ctx.quadraticCurveTo(-11,14,-5,19);ctx.quadraticCurveTo(1,23,-4,29);ctx.quadraticCurveTo(-10,34,-18,29);ctx.quadraticCurveTo(-23,27,-19,22);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.restore();
+}
+function strokePoint(e,progress){
+ const p=Math.max(0,Math.min(1,progress)),x=e.x||0,y=e.y||0;
+ if(e.type==='line'||e.type==='arrow'||e.type==='connector')return {x:e.x1+(e.x2-e.x1)*p,y:e.y1+(e.y2-e.y1)*p,a:Math.atan2(e.y2-e.y1,e.x2-e.x1)};
+ if(e.type==='underline')return {x:e.x+e.w*p,y:e.y,a:0};
+ if(e.type==='circle'){const a=-Math.PI/2+Math.PI*2*p;return {x:e.x+Math.cos(a)*e.r,y:e.y+Math.sin(a)*e.r,a:a+Math.PI/2};}
+ if(['rect','highlight','node'].includes(e.type)){
+  const w=e.w||260,h=e.h||110,r=e.type==='node'?Math.min(22,h/4):0;
+  const seg=[Math.max(0,w-2*r),Math.PI*r/2,Math.max(0,h-2*r),Math.PI*r/2,Math.max(0,w-2*r),Math.PI*r/2,Math.max(0,h-2*r),Math.PI*r/2];
+  const total=seg.reduce((a,b)=>a+b,0);let d=total*p;
+  const straight=(len,x1,y1,x2,y2,a)=>{if(d<=len)return {x:x1+(x2-x1)*(len?d/len:0),y:y1+(y2-y1)*(len?d/len:0),a};d-=len;return null;};
+  let q;
+  q=straight(seg[0],e.x+r,e.y,e.x+w-r,e.y,0);if(q)return q;
+  const corners=[[e.x+w-r,e.y+r,-Math.PI/2],[e.x+w-r,e.y+h-r,0],[e.x+r,e.y+h-r,Math.PI/2],[e.x+r,e.y+r,Math.PI]];
+  for(let i=0;i<4;i++){
+   const [cx,cy,start]=corners[i],len=Math.PI*r/2;
+   if(d<=len){const a=start+d/(r||1);return {x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r,a:a+Math.PI/2};}d-=len;
+   const ends=[[e.x+w,e.y+h-r,e.x+w,e.y+h-r,Math.PI/2],[e.x+r,e.y+h,e.x+r,e.y+h,Math.PI],[e.x,e.y+r,e.x,e.y+r,-Math.PI/2],[e.x+r,e.y,e.x+r,e.y,0]];
+   if(i===0){q=straight(Math.max(0,h-2*r),e.x+w,e.y+r,e.x+w,e.y+h-r,Math.PI/2);if(q)return q;}
+   if(i===1){q=straight(Math.max(0,w-2*r),e.x+w-r,e.y+h,e.x+r,e.y+h,Math.PI);if(q)return q;}
+   if(i===2){q=straight(Math.max(0,h-2*r),e.x,e.y+h-r,e.x,e.y+r,-Math.PI/2);if(q)return q;}
+   if(i===3){q=straight(Math.max(0,w-2*r),e.x+r,e.y,e.x+w-r,e.y,0);if(q)return q;}
+  }
+ }
+ return {x,y,a:0};
 }
 function drawStrokeHand(e,progress,color){
- // Derive every pose from progress so seeking and recording reproduce the same motion.
- // The hand lifts away during the first/last part of a mark, then settles at the stroke end.
- const p=1-Math.pow(1-progress,1.25);
- const active=progress>0.045&&progress<0.94;
- let x=e.x||0,y=e.y||0,angle=0,show=true;
- if(e.type==='line'||e.type==='arrow'||e.type==='connector'){
-  const dx=(e.x2||0)-(e.x1||0),dy=(e.y2||0)-(e.y1||0);
-  x=(e.x1||0)+dx*p;y=(e.y1||0)+dy*p;angle=Math.atan2(dy,dx);
- }else if(e.type==='underline'){
-  x=e.x+(e.w||0)*p;y=e.y;angle=0;
- }else if(e.type==='rect'||e.type==='highlight'){
-  const w=e.w||0,h=e.h||0,perimeter=2*(w+h);let d=perimeter*p;
-  if(d<w){x=e.x+d;y=e.y;angle=0;}
-  else if((d-=w)<h){x=e.x+w;y=e.y+d;angle=Math.PI/2;}
-  else if((d-=h)<w){x=e.x+w-d;y=e.y+h;angle=Math.PI;}
-  else{d-=w;x=e.x;y=e.y+h-d;angle=-Math.PI/2;}
- }else if(e.type==='circle'){
-  const a=-Math.PI/2+Math.PI*2*p;
-  x=e.x+Math.cos(a)*(e.r||0);y=e.y+Math.sin(a)*(e.r||0);angle=a+Math.PI/2;
- }else if(e.type==='node'){
-  const w=e.w||260,h=e.h||110,perimeter=2*(w+h),d=perimeter*p;
-  if(d<w){x=e.x+d;y=e.y;angle=0;}
-  else if((d-=w)<h){x=e.x+w;y=e.y+d;angle=Math.PI/2;}
-  else if((d-=h)<w){x=e.x+w-d;y=e.y+h;angle=Math.PI;}
-  else{d-=w;x=e.x;y=e.y+h-d;angle=-Math.PI/2;}
- }else show=false;
- if(show&&active){
-  const travel=Math.sin(Math.PI*Math.min(1,Math.max(0,(progress-0.045)/0.895)));
-  const lift=(1-travel)*5;
-  drawChalkHand(x,y-lift,48,color,angle,travel*2.2);
- }
+ if(progress<=0||progress>=1)return;
+ const p=1-Math.pow(1-progress,1.12),q=strokePoint(e,p);
+ const fade=Math.min(1,progress/.12,(1-progress)/.10);
+ ctx.save();ctx.globalAlpha=1;drawChalkHand(q.x,q.y,48,color,q.a,progress*2.2);ctx.restore();
+}
+function drawProgressRect(e,progress){
+ const w=e.w||0,h=e.h||0,p=Math.max(0,Math.min(1,progress)),perimeter=2*(w+h),distance=perimeter*p;
+ ctx.beginPath();ctx.moveTo(e.x,e.y);
+ const points=[[e.x+w,e.y],[e.x+w,e.y+h],[e.x,e.y+h],[e.x,e.y]];
+ let remaining=distance;
+ for(const point of points){const dx=point[0]-e.x,dy=point[1]-e.y;void dx;void dy;}
+ const lengths=[w,h,w,h],starts=[[e.x,e.y],[e.x+w,e.y],[e.x+w,e.y+h],[e.x,e.y+h]];
+ for(let i=0;i<4;i++){const len=lengths[i],fraction=len?Math.min(1,remaining/len):0;const [sx,sy]=starts[i];const [ex,ey]=points[i];ctx.lineTo(sx+(ex-sx)*fraction,sy+(ey-sy)*fraction);if(remaining<=len)break;remaining-=len;}
+ ctx.stroke();
 }
 function drawElement(e,progress){const alpha=Math.max(0,Math.min(1,progress));if(!alpha)return;ctx.save();ctx.globalAlpha=alpha;const col=colors[e.color]||e.color||colors.white;
 if(e.type==='text'||e.type==='equation'){
@@ -115,7 +119,7 @@ if(e.type==='text'||e.type==='equation'){
   cursor+=w;tipX=cursor;tipY=e.y+jitterY;
  }
  if(count>0&&count<content.length){
-  ctx.save();ctx.globalAlpha=0.9;ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=7;
+  ctx.save();ctx.globalAlpha=0.95;ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=3;
   ctx.beginPath();ctx.arc(tipX,tipY,Math.max(2,size*0.035),0,Math.PI*2);ctx.fill();
   for(let k=0;k<4;k++){
    const dx=((count*13+k*19)%17)-8,dy=((count*7+k*11)%15)-7;
@@ -130,10 +134,10 @@ if(e.type==='text'||e.type==='equation'){
  }
 }
 else if(e.type==='erase'){ctx.globalAlpha=alpha;ctx.fillStyle='#252e27';ctx.fillRect(e.x,e.y,e.w*alpha,e.h);}
-else if(e.type==='node'){const w=e.w||260,h=e.h||110,r=Math.min(22,h/4);ctx.globalAlpha=alpha;ctx.fillStyle='rgba(244,240,223,0.055)';ctx.strokeStyle=col;ctx.lineWidth=e.width||5;ctx.shadowColor=col;ctx.shadowBlur=alpha>.9?8:2;ctx.beginPath();ctx.roundRect(e.x,e.y,w,h,r);ctx.fill();ctx.stroke();ctx.shadowBlur=0;drawStrokeHand(e,alpha,col);ctx.fillStyle=col;ctx.font='600 '+fitText(e.label||'',w-24,e.size||38)+'px '+chalkFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e.label||'',e.x+w/2,e.y+h/2);}
+else if(e.type==='node'){const w=e.w||260,h=e.h||110,r=Math.min(22,h/4);ctx.globalAlpha=alpha;ctx.fillStyle='rgba(244,240,223,0.055)';ctx.strokeStyle=col;ctx.lineWidth=e.width||5;ctx.shadowColor=col;ctx.shadowBlur=2;ctx.beginPath();ctx.roundRect(e.x,e.y,w,h,r);ctx.fill();ctx.save();ctx.beginPath();ctx.roundRect(e.x,e.y,w,h,r);ctx.clip();ctx.beginPath();ctx.rect(e.x-4,e.y-4,(w+8)*alpha,h+8);ctx.clip();ctx.stroke();ctx.restore();ctx.shadowBlur=0;drawStrokeHand(e,alpha,col);if(alpha>.98){ctx.fillStyle=col;ctx.font='600 '+fitText(e.label||'',w-24,e.size||38)+'px '+chalkFont;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(e.label||'',e.x+w/2,e.y+h/2);}}
 else if(e.type==='connector'){strokePath(()=>{const x2=e.x1+(e.x2-e.x1)*alpha,y2=e.y1+(e.y2-e.y1)*alpha;ctx.beginPath();ctx.moveTo(e.x1,e.y1);ctx.lineTo(x2,y2);ctx.stroke();if(alpha>.85){const a=Math.atan2(e.y2-e.y1,e.x2-e.x1);ctx.beginPath();ctx.moveTo(e.x2,y2);ctx.lineTo(e.x2-24*Math.cos(a-.5),y2-24*Math.sin(a-.5));ctx.moveTo(e.x2,y2);ctx.lineTo(e.x2-24*Math.cos(a+.5),y2-24*Math.sin(a+.5));ctx.stroke();}},e.color,e.width);drawStrokeHand(e,alpha,col);}
 else if(e.type==='underline'){strokePath(()=>{ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(e.x+e.w*alpha,e.y);ctx.stroke();},e.color,e.width);drawStrokeHand(e,alpha,col);}
-else{strokePath(()=>{if(e.type==='rect')ctx.strokeRect(e.x,e.y,e.w*alpha,e.h);if(e.type==='highlight'){ctx.shadowColor=col;ctx.shadowBlur=18;ctx.strokeRect(e.x,e.y,e.w*alpha,e.h);}if(e.type==='circle'){ctx.beginPath();ctx.arc(e.x,e.y,e.r,-Math.PI/2,-Math.PI/2+Math.PI*2*alpha);ctx.stroke();}if(e.type==='line'||e.type==='arrow'){const x2=e.x1+(e.x2-e.x1)*alpha,y2=e.y1+(e.y2-e.y1)*alpha;ctx.beginPath();ctx.moveTo(e.x1,e.y1);ctx.lineTo(x2,y2);ctx.stroke();if(e.type==='arrow'&&alpha>.85){const a=Math.atan2(e.y2-e.y1,e.x2-e.x1);ctx.beginPath();ctx.moveTo(e.x2,y2);ctx.lineTo(e.x2-25*Math.cos(a-.5),y2-25*Math.sin(a-.5));ctx.moveTo(e.x2,y2);ctx.lineTo(e.x2-25*Math.cos(a+.5),y2-25*Math.sin(a+.5));ctx.stroke();}}},e.color,e.width);drawStrokeHand(e,alpha,col);}ctx.restore();}
+else{strokePath(()=>{if(e.type==='rect'||e.type==='highlight'){ctx.shadowColor=col;ctx.shadowBlur=e.type==='highlight'?12:2;drawProgressRect(e,alpha);}if(e.type==='circle'){ctx.beginPath();ctx.arc(e.x,e.y,e.r,-Math.PI/2,-Math.PI/2+Math.PI*2*alpha);ctx.stroke();}if(e.type==='line'||e.type==='arrow'){const x2=e.x1+(e.x2-e.x1)*alpha,y2=e.y1+(e.y2-e.y1)*alpha;ctx.beginPath();ctx.moveTo(e.x1,e.y1);ctx.lineTo(x2,y2);ctx.stroke();if(e.type==='arrow'&&alpha>.85){const a=Math.atan2(e.y2-e.y1,e.x2-e.x1);ctx.beginPath();ctx.moveTo(e.x2,y2);ctx.lineTo(e.x2-25*Math.cos(a-.5),y2-25*Math.sin(a-.5));ctx.moveTo(e.x2,y2);ctx.lineTo(e.x2-25*Math.cos(a+.5),y2-25*Math.sin(a+.5));ctx.stroke();}}},e.color,e.width);drawStrokeHand(e,alpha,col);}ctx.restore();}
 function draw(t){ctx.clearRect(0,0,1920,1080);ctx.fillStyle='#252e27';ctx.fillRect(0,0,1920,1080);ctx.save();for(let i=0;i<190;i++){const x=((i*7919)%1910)+5,y=((i*3571)%1070)+5,r=0.45+(i%4)*0.28;ctx.globalAlpha=0.025+(i%3)*0.009;ctx.fillStyle=i%5===0?'#d8dfd0':'#aeb9a8';ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();}ctx.restore();ctx.strokeStyle='#354036';ctx.lineWidth=12;ctx.strokeRect(24,24,1872,1032);const scene=lesson.scenes.find(s=>t>=s.start&&t<s.end)||lesson.scenes[lesson.scenes.length-1];const local=t-scene.start;scene.elements.forEach(e=>{const writeDuration=(e.type==='text'||e.type==='equation')?Math.min(3.8,Math.max(0.55,String(e.text||'').length*0.045)):0.58;drawElement(e,Math.max(0,Math.min(1,(local-(e.at||0))/writeDuration)));});const idx=lesson.scenes.indexOf(scene);if(playing&&idx!==lastSpokenScene)speakScene(scene,idx);$('sceneNo').textContent='SCENE '+(idx+1)+' / '+lesson.scenes.length;$('scenes').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active',i===idx));}
 function time(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
 function ui(){draw(elapsed);$('seek').value=elapsed;$('clock').textContent=time(elapsed)+' / '+time(lesson.duration);}
