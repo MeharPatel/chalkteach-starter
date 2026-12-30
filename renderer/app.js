@@ -2,10 +2,22 @@
 const $=id=>document.getElementById(id),canvas=$('board'),ctx=canvas.getContext('2d');
 const colors={white:'#f4f0df',yellow:'#f4d35e',blue:'#76c7e8',pink:'#ef91b4'};
 const chalkFont='"Kalam","Patrick Hand","Comic Sans MS","Segoe Print",cursive';
-let lesson,playing=false,elapsed=0,last=0,raf=0,recorder=null,chunks=[],speechOn=false,lastSpokenScene=-1,speechDone=true;
+let lesson,playing=false,elapsed=0,last=0,raf=0,recorder=null,chunks=[],speechOn=false,lastSpokenScene=-1,speechDone=true,speechRun=0;
 const speechSupported=!!(window.speechSynthesis&&window.SpeechSynthesisUtterance);
-function stopSpeech(){if(speechSupported)window.speechSynthesis.cancel();lastSpokenScene=-1;speechDone=true;}
-function speakScene(scene,index){if(!speechOn||!speechSupported||!scene?.narration||lastSpokenScene===index)return;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(scene.narration);utterance.rate=0.96;utterance.pitch=1.0;utterance.volume=1;const voices=window.speechSynthesis.getVoices();const preferred=voices.find(v=>/^en/i.test(v.lang)&&/natural|google|microsoft/i.test(v.name))||voices.find(v=>/^en/i.test(v.lang));if(preferred)utterance.voice=preferred;lastSpokenScene=index;speechDone=false;utterance.onend=()=>{if(lastSpokenScene===index){speechDone=true;if(playing&&scene.end>elapsed){elapsed=scene.end;ui();}}};utterance.onerror=()=>{if(lastSpokenScene===index)speechDone=true;};window.speechSynthesis.speak(utterance);}
+function stopSpeech(){speechRun++;if(speechSupported)window.speechSynthesis.cancel();lastSpokenScene=-1;speechDone=true;}
+function narrationChunks(text){const sentences=String(text).match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[String(text)];const out=[];let part='';for(const sentence of sentences){const next=(part+' '+sentence).trim();if(next.length>165&&part){out.push(part.trim());part=sentence;}else part=next;}if(part.trim())out.push(part.trim());return out;}
+function speakScene(scene,index){
+ if(!speechOn||!speechSupported||!scene?.narration||lastSpokenScene===index)return;
+ window.speechSynthesis.cancel();lastSpokenScene=index;speechDone=false;const run=++speechRun;
+ const voices=window.speechSynthesis.getVoices(),preferred=voices.find(v=>/^en/i.test(v.lang)&&/natural|google|microsoft/i.test(v.name))||voices.find(v=>/^en/i.test(v.lang));
+ const queue=narrationChunks(scene.narration);let position=0;
+ const next=()=>{if(run!==speechRun||lastSpokenScene!==index)return;if(position>=queue.length){speechDone=true;if(playing&&scene.end>elapsed){elapsed=scene.end;ui();}return;}
+  const utterance=new SpeechSynthesisUtterance(queue[position++]);utterance.rate=0.96;utterance.pitch=1;utterance.volume=1;if(preferred)utterance.voice=preferred;
+  utterance.onend=next;utterance.onerror=()=>{if(run===speechRun){if(position<queue.length)next();else{speechDone=true;}}};
+  window.speechSynthesis.speak(utterance);
+ };
+ next();
+}
 const demo={title:'How hash tables work',objective:'Understand how a key is converted into an index so a value can be found quickly.',duration:150,scenes:[
 {title:'The lookup problem',start:0,end:22,narration:'Imagine you have a phone book with hundreds of names. You want Meera’s number. Scanning every name one by one takes time. What if we could jump close to the answer straight away?',elements:[{type:'text',text:"Where is Meera's number?",x:960,y:240,size:76,color:'white',align:'center',at:1},{type:'rect',x:510,y:360,w:900,h:190,color:'white',width:5,at:5},{type:'text',text:'Meera',x:960,y:435,size:76,color:'yellow',align:'center',at:8},{type:'underline',x:810,y:478,w:300,color:'yellow',width:5,at:9},{type:'text',text:'+91 98765 43210',x:960,y:510,size:48,color:'white',align:'center',at:12},{type:'highlight',x:790,y:475,w:340,h:72,color:'blue',width:4,at:14},{type:'text',text:'We need a fast way to find a value.',x:960,y:700,size:39,color:'blue',align:'center',at:17}]},
 {title:'Key and value',start:22,end:43,narration:'A hash table stores information as key and value pairs. The key is what we search for, like Meera’s name. The value is the information we want, like her phone number.',elements:[{type:'text',text:'KEY',x:510,y:260,size:52,color:'yellow',at:1},{type:'text',text:'Meera',x:510,y:365,size:75,color:'white',at:4},{type:'arrow',x1:700,y1:350,x2:1110,y2:350,color:'blue',width:7,at:8},{type:'text',text:'VALUE',x:1330,y:260,size:52,color:'yellow',align:'center',at:11},{type:'text',text:'+91 98765 43210',x:1330,y:365,size:43,color:'white',align:'center',at:14},{type:'text',text:'A key points to the value we want.',x:960,y:700,size:39,color:'blue',align:'center',at:18}]},
@@ -30,7 +42,7 @@ function strokePath(draw,color,width){
 function drawChalkHand(x,y,size,color,wristAngle=0,settle=0){
  // The chalk nib is anchored at (x,y); the illustrated hand sits behind it.
  const s=Math.max(0.82,Math.min(1.12,size/48));
- ctx.save();ctx.translate(x,y);ctx.rotate(wristAngle);ctx.scale(s,s);
+ ctx.save();ctx.globalAlpha=1;ctx.translate(x,y);ctx.rotate(wristAngle);ctx.scale(s,s);
  ctx.globalAlpha=1;ctx.lineCap='round';ctx.lineJoin='round';
  // Chalk shaft, ending exactly at the current writing point.
  ctx.save();ctx.rotate(-0.38);
@@ -82,18 +94,22 @@ function strokePoint(e,progress){
 }
 function drawStrokeHand(e,progress,color){
  if(progress<=0||progress>=1)return;
- const p=1-Math.pow(1-progress,1.12),q=strokePoint(e,p);
+ const q=strokePoint(e,progress);
  const fade=Math.min(1,progress/.12,(1-progress)/.10);
- ctx.save();ctx.globalAlpha=1;drawChalkHand(q.x,q.y,48,color,q.a,progress*2.2);ctx.restore();
+ ctx.save();ctx.globalAlpha=1;
+ // Tiny deterministic powder flecks trail the nib; positions are tied to progress,
+ // so pause, seek and recording show the same particles.
+ for(let i=0;i<5;i++){const seed=(i*37+Math.floor(progress*1000)*11)%53,side=(i-2)*3.2;
+  ctx.globalAlpha=0.38-(i*.045);ctx.fillStyle=color;ctx.beginPath();
+  ctx.arc(q.x-Math.cos(q.a)*((i+1)*5)-Math.sin(q.a)*side,q.y-Math.sin(q.a)*((i+1)*5)+Math.cos(q.a)*side,0.7+(seed%3)*0.35,0,Math.PI*2);ctx.fill();
+ }
+ ctx.globalAlpha=1;drawChalkHand(q.x,q.y,48,color,q.a,progress*2.2);ctx.restore();
 }
 function drawProgressRect(e,progress){
- const w=e.w||0,h=e.h||0,p=Math.max(0,Math.min(1,progress)),perimeter=2*(w+h),distance=perimeter*p;
- ctx.beginPath();ctx.moveTo(e.x,e.y);
- const points=[[e.x+w,e.y],[e.x+w,e.y+h],[e.x,e.y+h],[e.x,e.y]];
- let remaining=distance;
- for(const point of points){const dx=point[0]-e.x,dy=point[1]-e.y;void dx;void dy;}
- const lengths=[w,h,w,h],starts=[[e.x,e.y],[e.x+w,e.y],[e.x+w,e.y+h],[e.x,e.y+h]];
- for(let i=0;i<4;i++){const len=lengths[i],fraction=len?Math.min(1,remaining/len):0;const [sx,sy]=starts[i];const [ex,ey]=points[i];ctx.lineTo(sx+(ex-sx)*fraction,sy+(ey-sy)*fraction);if(remaining<=len)break;remaining-=len;}
+ const w=e.w||0,h=e.h||0,p=Math.max(0,Math.min(1,progress)),distance=2*(w+h)*p;
+ const segments=[[e.x,e.y,e.x+w,e.y],[e.x+w,e.y,e.x+w,e.y+h],[e.x+w,e.y+h,e.x,e.y+h],[e.x,e.y+h,e.x,e.y]];
+ let remaining=distance;ctx.beginPath();ctx.moveTo(e.x,e.y);
+ for(const [x1,y1,x2,y2] of segments){const len=Math.hypot(x2-x1,y2-y1),t=len?Math.min(1,remaining/len):0;ctx.lineTo(x1+(x2-x1)*t,y1+(y2-y1)*t);remaining-=len;if(remaining<=0)break;}
  ctx.stroke();
 }
 function drawElement(e,progress){const alpha=Math.max(0,Math.min(1,progress));if(!alpha)return;ctx.save();ctx.globalAlpha=alpha;const col=colors[e.color]||e.color||colors.white;
